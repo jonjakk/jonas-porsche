@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Saira:ital,wght@0,100..900;1,100..900&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Just+Me+Again+Down+Here&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <div id="devmodeindicator" class="devmodeindicator hidden">development mode is on</div>
+    <div id="globalerror" class="devmodeindicator"></div>
+    <div id="state-11" class="imageContainer">
+    <!-- LOADING DARK BG //-->
+        <div class="titlepic">
+            <div class="loading">
+                <img src="img/Loading_icon.gif" />
+            </div>
+        </div>
+    </div>
+    <div id="state-99" class="imageContainer hidden">
+    <!-- DEMO NOT ACTIVE PAGE //-->
+        <div class="titlepic">
+            <div class="smalltext center">
+                This demo is currently not active.  
+            </div>
+            <button id="state-99-tryagain" class="button-regular primary" >Try Again</button>
+        </div>
+    </div>
+    <div id="state-0" class="imageContainer hidden">
+    <!-- DEMO STAGE 1 START PAGE //-->
+        <div class="titlepic">
+            <div class="smalltext justify">
+                you are about to participate in an interactive demo experience, during which we will track your interaction with this website using cookies. You will get the option to share personal data. We ensure that your data will only be used for the purpose of this demo and one dedicated follow-up. All data will be deleted after 14 days. Any $USD amounts mentioned during the demo are fictitious  and are no grounds for a financial obligation in any regard by either party.    
+            </div>
+            <button id="state-0-consent" class="button-regular primary" >Yes, I agree</button>
+            <button id="state-0-noconsent" class="button-regular naked" >No, I do not agree</button>
+        </div>
+    </div>
+    <div id="state-1" class="imageContainer hidden">
+    <!-- NO CONSENT PAGE //-->
+        <div class="titlepic">
+            <div class="smalltext center">
+                This demo is now over.  
+            </div>
+            <button id="state-1-return" class="button-regular primary" >Take Me Back to the Start</button>
+        </div>
+    </div>
+    <div id="state-2" class="imageContainer hidden">
+    <!--   SURVEY QUESTION 1   //-->
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div class="question">
+            Where would you like to go on your next trip? 
+        </div>
+        <div class="subtext">
+            your answers help us to personalize your Experience
+        </div>
+        <div class="question-container-wrapper">
+            <div class="question-container" data-state="2" data-question="Where would you like to go on your next trip?" data-an="1" data-answer="Having Fun in Disney World">
+                <img class="question-container-image" src="img/state-2-01.jpg" />
+                <div class="question-answer-text">
+                    Having Fun in Disney World
+                </div>
+            </div>
+            <div class="question-container" data-state="2" data-question="Where would you like to go on your next trip?" data-an="2" data-answer="Chilling in the  Carribean">
+                <img class="question-container-image" src="img/state-2-02.jpg" />
+                <div class="question-answer-text">
+                    Chilling in the  Carribean
+                </div>
+            </div>
+            <div class="question-container" data-state="2" data-question="Where would you like to go on your next trip?" data-an="3" data-answer="Backpacking in Asia">
+                <img class="question-container-image" src="img/state-2-03.jpg" />
+                <div class="question-answer-text">
+                    Backpacking in Asia
+                </div>
+            </div>
+            <div class="question-container" data-state="2" data-question="Where would you like to go on your next trip?" data-an="4" data-answer="Exploring historic sites in Greece">
+                <img class="question-container-image" src="img/state-2-04.jpg" />
+                <div class="question-answer-text">
+                    Exploring historic sites in Greece
+                </div>
+            </div>
+            <div class="question-container" data-state="2" data-question="Where would you like to go on your next trip?" data-an="5" data-answer="Safari in South Africa">
+                <img class="question-container-image" src="img/state-2-05.jpg" />
+                <div class="question-answer-text">
+                    Safari in South Africa
+                </div>
+            </div>
+            <div class="question-container" data-state="2" data-question="Where would you like to go on your next trip?" data-an="6" data-answer="Food and Culture in Japan">
+                <img class="question-container-image" src="img/state-2-06.jpg" />
+                <div class="question-answer-text">
+                    Food and Culture in Japan
+                </div>
+            </div>
+            <div class="question-container" data-state="2" data-question="Where would you like to go on your next trip?" data-an="7" data-answer="Sailing between islands in Italy">
+                <img class="question-container-image" src="img/state-2-07.jpg" />
+                <div class="question-answer-text">
+                    Sailing between islands in Italy
+                </div>
+            </div>
+            <div class="question-container" data-state="2" data-question="Where would you like to go on your next trip?" data-an="8" data-answer="Skiing in Davos">
+                <img class="question-container-image" src="img/state-2-08.jpg" />
+                <div class="question-answer-text">
+                    Skiing in Davos
+                </div>
+            </div>
+            <div class="question-container" data-state="2" data-question="Where would you like to go on your next trip?" data-an="9" data-answer="A trip to New York City">
+                <img class="question-container-image" src="img/state-2-09.jpg" />
+                <div class="question-answer-text">
+                    A trip to New York City
+                </div>
+            </div>
+        </div>
+        <button id="state-2-neither" data-state="2" data-an="0" data-question="Where would you like to go on your next trip?" data-answer="Neither" class="button-regular naked" >Neither</button>
+    </div>
+    <div id="state-3" class="imageContainer hidden">
+    <!--   SURVEY QUESTION 2   //-->
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div class="question">
+            If you where not here, what could you be doing right now?
+        </div>
+        <div class="subtext">
+            your answers help us to personalize your Experience
+        </div>
+        <div class="question-container-wrapper">
+            <div class="question-container" data-state="3" data-question="If you where not here, what could you be doing right now?" data-an="1" data-answer="Surfing">
+                <img class="question-container-image" src="img/state-3-01.jpg" />
+                <div class="question-answer-text">
+                    Surfing
+                </div>
+            </div>
+            <div class="question-container" data-state="3" data-question="If you where not here, what could you be doing right now?" data-an="2" data-answer="Tending my lavish garden">
+                <img class="question-container-image" src="img/state-3-02.jpg" />
+                <div class="question-answer-text">
+                    Tending my lavish garden
+                </div>
+            </div>
+            <div class="question-container" data-state="3" data-question="If you where not here, what could you be doing right now?" data-an="3" data-answer="Reading a good book">
+                <img class="question-container-image" src="img/state-3-03.jpg" />
+                <div class="question-answer-text">
+                    Reading a good book
+                </div>
+            </div>
+            <div class="question-container" data-state="3" data-question="If you where not here, what could you be doing right now?" data-an="4" data-answer="Working out">
+                <img class="question-container-image" src="img/state-3-04.jpg" />
+                <div class="question-answer-text">
+                    Working out
+                </div>
+            </div>
+            <div class="question-container" data-state="3" data-question="If you where not here, what could you be doing right now?" data-an="5" data-answer="Netflix and Chill">
+                <img class="question-container-image" src="img/state-3-05.jpg" />
+                <div class="question-answer-text">
+                    Staying home, watching movies
+                </div>
+            </div>
+            <div class="question-container" data-state="3" data-question="If you where not here, what could you be doing right now?" data-an="6" data-answer="Travelling">
+                <img class="question-container-image" src="img/state-3-06.jpg" />
+                <div class="question-answer-text">
+                    Travelling
+                </div>
+            </div>
+            <div class="question-container" data-state="3" data-question="If you where not here, what could you be doing right now?" data-an="7" data-answer="repairing my car">
+                <img class="question-container-image" src="img/state-3-07.jpg" />
+                <div class="question-answer-text">
+                    repairing my car
+                </div>
+            </div>
+            <div class="question-container" data-state="3" data-question="If you where not here, what could you be doing right now?" data-an="8" data-answer="Craftwork">
+                <img class="question-container-image" src="img/state-3-08.jpg" />
+                <div class="question-answer-text">
+                    Craftwork
+                </div>
+            </div>
+            <div class="question-container" data-state="3" data-question="If you where not here, what could you be doing right now?" data-an="9" data-answer="Fine Dining">
+                <img class="question-container-image" src="img/state-3-09.jpg" />
+                <div class="question-answer-text">
+                    Fine Dining
+                </div>
+            </div>
+        </div>
+        <button id="state-3-neither" data-state="3" data-an="0" data-question="If you where not here, what could you be doing right now?" data-answer="Neither" class="button-regular naked" >Neither</button>
+    </div>
+    <div id="state-4" class="imageContainer hidden">
+    <!--   SURVEY QUESTION 3   //-->
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div class="question">
+            You get a FREE visit to a live performance. Where would you go?
+        </div>
+        <div class="subtext">
+            your answers help us to personalize your Experience
+        </div>
+        <div class="question-container-wrapper">
+            <div class="question-container" data-state="4" data-question="You get 2 tickets to a free live performance. Where would you go?" data-an="1" data-answer="Beyoncé">
+                <img class="question-container-image" src="img/state-4-01.jpg" />
+                <div class="question-answer-text">
+                    Beyoncé
+                </div>
+            </div>
+            <div class="question-container" data-state="4" data-question="You get 2 tickets to a free live performance. Where would you go?" data-an="2" data-answer="Taylor Swift">
+                <img class="question-container-image" src="img/state-4-02.jpg" />
+                <div class="question-answer-text">
+                    Taylor Swift
+                </div>
+            </div>
+            <div class="question-container" data-state="4" data-question="You get 2 tickets to a free live performance. Where would you go?" data-an="3" data-answer="Kendrick Lamar">
+                <img class="question-container-image" src="img/state-4-03.jpg" />
+                <div class="question-answer-text">
+                    Kendrick Lamar
+                </div>
+            </div>
+            <div class="question-container" data-state="4" data-question="You get 2 tickets to a free live performance. Where would you go?" data-an="4" data-answer="U2">
+                <img class="question-container-image" src="img/state-4-04.jpg" />
+                <div class="question-answer-text">
+                    U2
+                </div>
+            </div>
+            <div class="question-container" data-state="4" data-question="You get 2 tickets to a free live performance. Where would you go?" data-an="5" data-answer="Arcade Fire">
+                <img class="question-container-image" src="img/state-4-05.jpg" />
+                <div class="question-answer-text">
+                    Arcade Fire 
+                </div>
+            </div>
+            <div class="question-container" data-state="4" data-question="You get 2 tickets to a free live performance. Where would you go?" data-an="6" data-answer="Metallica">
+                <img class="question-container-image" src="img/state-4-06.jpg" />
+                <div class="question-answer-text">
+                    Metallica
+                </div>
+            </div>
+            <div class="question-container" data-state="4" data-question="You get 2 tickets to a free live performance. Where would you go?" data-an="7" data-answer="Rolling Stones">
+                <img class="question-container-image" src="img/state-4-07.jpg" />
+                <div class="question-answer-text">
+                    Rolling Stones
+                </div>
+            </div>
+            <div class="question-container" data-state="4" data-question="You get 2 tickets to a free live performance. Where would you go?" data-an="8" data-answer="Broadway Musical">
+                <img class="question-container-image" src="img/state-4-08.jpg" />
+                <div class="question-answer-text">
+                    Broadway Musical
+                </div>
+            </div>
+            <div class="question-container" data-state="4" data-question="You get 2 tickets to a free live performance. Where would you go?" data-an="9" data-answer="Berlin Philharmonic">
+                <img class="question-container-image" src="img/state-4-09.jpg" />
+                <div class="question-answer-text">
+                    Berlin Philharmonic
+                </div>
+            </div>
+        </div>
+        <button id="state-4-neither" data-state="4" data-an="0" data-question="You get 2 tickets to a free live performance. Where would you go?" data-answer="Neither" class="button-regular naked" >Neither</button>
+    </div>
+    <div id="state-5" class="imageContainer hidden">
+    <!--   SURVEY QUESTION 4   //-->
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div class="question">
+            If you could chose one movie to watch again, which would it be?
+        </div>
+        <div class="subtext">
+            your answers help us to personalize your Experience
+        </div>
+        <div class="question-container-wrapper">
+            <div class="question-container" data-state="5" data-question="If you could chose one movie to watch again, which would it be?" data-an="1" data-answer="2001: A Space Odyssey">
+                <img class="question-container-image" src="img/state-5-01.jpg" />
+                <div class="question-answer-text">
+                    2001: A Space Odyssey
+                </div>
+            </div>
+            <div class="question-container" data-state="5" data-question="If you could chose one movie to watch again, which would it be?" data-an="2" data-answer="The Breakfast Club">
+                <img class="question-container-image" src="img/state-5-02.jpg" />
+                <div class="question-answer-text">
+                    The Breakfast Club                    
+                </div>
+            </div>
+            <div class="question-container" data-state="5" data-question="If you could chose one movie to watch again, which would it be?" data-an="3" data-answer="The Godfather Part II">
+                <img class="question-container-image" src="img/state-5-03.jpg" />
+                <div class="question-answer-text">
+                    The Godfather Part II
+                </div>
+            </div>
+            <div class="question-container" data-state="5" data-question="If you could chose one movie to watch again, which would it be?" data-an="4" data-answer="Back to the Future">
+                <img class="question-container-image" src="img/state-5-04.jpg" />
+                <div class="question-answer-text">
+                    Back to the Future
+                </div>
+            </div>
+            <div class="question-container" data-state="5" data-question="If you could chose one movie to watch again, which would it be?" data-an="5" data-answer="Pulp Fiction">
+                <img class="question-container-image" src="img/state-5-05.jpg" />
+                <div class="question-answer-text">
+                    Pulp Fiction
+                </div>
+            </div>
+            <div class="question-container" data-state="5" data-question="If you could chose one movie to watch again, which would it be?" data-an="6" data-answer="The Princess Bride">
+                <img class="question-container-image" src="img/state-5-06.jpg" />
+                <div class="question-answer-text">
+                    The Princess Bride
+                </div>
+            </div>
+            <div class="question-container" data-state="5" data-question="If you could chose one movie to watch again, which would it be?" data-an="7" data-answer="The Matrix">
+                <img class="question-container-image" src="img/state-5-07.jpg" />
+                <div class="question-answer-text">
+                    The Matrix
+                </div>
+            </div>
+            <div class="question-container" data-state="5" data-question="If you could chose one movie to watch again, which would it be?" data-an="8" data-answer="The Dark Knight Rises">
+                <img class="question-container-image" src="img/state-5-08.jpg" />
+                <div class="question-answer-text">
+                    The Dark Knight Rises
+                </div>
+            </div>
+            <div class="question-container" data-state="5" data-question="If you could chose one movie to watch again, which would it be?" data-an="9" data-answer="Once Upon a Time in…Hollywood">
+                <img class="question-container-image" src="img/state-5-09.jpg" />
+                <div class="question-answer-text">
+                    Once Upon a Time in…Hollywood
+                </div>
+            </div>
+        </div>
+        <button id="state-5-neither" data-state="5" data-an="0" data-question="If you could chose one movie to watch again, which would it be?" data-answer="Neither" class="button-regular naked" >Neither</button>
+    </div>
+    <div id="state-6" class="imageContainer hidden">
+    <!--   SURVEY QUESTION 5   //-->    
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div class="question">
+            What color would you like on a car?
+        </div>
+        <div class="subtext">
+            your answers help us to personalize your Experience
+        </div>
+        
+        
+        <div class="color-picker-container">
+            <div id="color-picker">
+                <div id="touch-indicator-wheel"></div>
+                <canvas id="color-wheel" width="300px" height="300px"></canvas>
+                <div class="shade-container">
+                    <div id="touch-indicator-shade"></div>
+                    <canvas id="shade-selection" width="150px" height="150px"></canvas>
+                </div>
+                
+            </div>
+            <div id="color-code" class="button-regular" data-state="6" data-answer="#ffffff" data-question="What color would you like on a car?">Choose this Color</div>
+        </div>
+
+        <button id="state-6-neither" data-state="6" data-answer="#999999" data-an="0" class="button-regular naked" >Neither</button>
+    </div>
+    <div id="state-7" class="imageContainer hidden">
+        <!-- STAGE 1 END PAGE -->
+        <div class="titlepic">
+            <div class="smalltext justify">
+                The 1st round is now done. Please wait until we proceed to the next round. 
+            </div>
+            <button id="state-7-reload" class="button-regular primary" >Go to Stage 2</button>
+            <button id="state-7-startAgain" class="button-regular naked" >Start Again</button>
+        </div>
+    </div>
+    <div id="state-8" class="imageContainer hidden">
+        <!-- STAGE 2 START PAGE -->
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div id="state-8-cta" class="cta">
+            cta
+        </div>
+        <div class="vehicle-image">
+            <img id="state-8-img" />
+        </div>
+        <div id="state-8-title" class="vehicle-title">
+            vehicle name
+        </div>
+        <div id="state-8-price" class="vehicle-price">
+            vehicle price
+        </div>
+        <button id="state-8-next" class="button-regular primary" >Configure</button>
+        <button id="state-8-change" class="button-regular secondary" >Change Model</button>
+        <div class="legal-text">
+            Manufacturer’s Suggested Retail Price. Excludes options; taxes; title; registration; delivery, processing and handling fee; Sold by manufacturer.
+        </div>
+        <!--
+        <div id="state-8-why" class="why-button">
+                    <div class="why-button-heading">
+                        
+                        <div class="why-headline">Why was this recommended to me</div>
+                        <div class="why-q">?</div>
+                    </div>
+                    <div id="state-8-reason" class="why-button-body hidden">
+                        reason
+                    </div>
+                </div>
+        -->
+        
+    </div>
+    <div id="state-9" class="imageContainer hidden">
+        <!-- LOADING PAGE WHITE -->
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div class="loading">
+            <img src="img/Loading_icon.gif" />
+        </div>
+    </div>
+    <div id="state-10" class="imageContainer hidden">
+        <!-- ERROR PAGE -->
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div id="error" class="error">
+            error
+        </div>
+    </div>
+    <div id="state-12" class="imageContainer hidden">
+        <!-- CREATE PROFILE PAGE -->
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div class="hero">
+            <img src="img/Hero.jpg" />
+        </div>
+        <div class="formbox">
+            <div class="avatar-container">
+                <div class="avatar" id="avatar">
+                    <input id="file-input" accept="image/*" capture="user" type="file" />
+                </div>
+                <!--
+                <div class="image_taken" id="image_taken">
+                    <img src="{!v.attachImage}" />
+                </div>   
+                -->
+            </div>
+            <label for="email" class="label">E-Mail</label>
+            <input type="text" id="email" name="email" class="formfield"/>
+            <div class="formgroup">
+                <div class="inputgroup" style="width:45%">
+                    <label for="firstname" class="label">First Name</label>
+                    <input type="text" id="firstname" name="firstname" class="formfield"/>
+                </div>
+                <div class="inputgroup" style="width:55%">
+                    <label for="lastname" class="label">Last Name*</label>
+                    <input type="text" id="lastname" name="lastname" class="formfield"/>
+                </div>
+            </div>
+            <div class="formgroup">
+                <div class="inputgroup" style="width:45%">
+                    <label for="city" class="label">City</label>
+                    <input type="text" id="city" name="city" class="formfield"/>
+                </div>
+                <div class="inputgroup" style="width:40%">
+                    <label for="country" class="label">Country</label>
+                    <input type="text" id="country" name="country" class="formfield"/>
+                </div>
+            <button id="state-12-geo" class="button-icon" style="width:13.4%;margin-right:1.6%"><img src="img/geoicon.png"></button>
+            </div>
+            <div class="formgroup consentbox">
+                    <div>
+                        <input type="checkbox" name="consent" id="consent" value="false"
+                        class="check">
+                    </div>
+                    <div class="inputgroup">
+                        <span class="labeltext">
+                            I consent to receive communication via E-Mail [for the purposes of communicating about this event only]
+                        </span>
+                    </div>
+            </div>
+            <button id="state-12-submit" class="button-regular primary" >Submit</button>
+            <button id="state-12-no" class="button-regular naked" >I don't want to create a profile</button>
+        </div>      
+    </div>
+    <div id="state-13" class="imageContainer hidden">
+        <!-- END OF STAGE 2 PAGE -->
+        <div class="titlepic">
+            <div class="profilecard">
+                <div id="state-13-avatar" class="profilecard-avatar"></div>
+                <div id="state-13-title" class="profilecard-title"></div>
+                <div id="state-13-text" class="profilecard-text"></div>
+                <div id="state-13-vehicle" class="profilecard-vehicle">
+                    <img id="state-13-img" />
+                </div>
+            </div>
+            <button id="state-13-check" class="button-regular primary">Go to Stage 3</button>
+        </div>
+    </div>
+    <div id="state-14" class="imageContainer hidden">
+        <!-- CONFIG MAIN PAGE -->
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div id="state-14-return" class="return">return</div>
+        <div class="pageheader">
+            Configuration
+        </div>
+        <div id="vehicle-header" class="vehicle-header">
+        vehicle name
+        </div>
+        <div id="vehicle-subheader" class="vehicle-subheader">
+            subheader
+        </div>
+        <div class="config-slider">
+            <div class="config-slider-top">
+                <div id="state-14-slider-left" class="config-slider-arrow"><span>&lt;</span></div>
+                <div class="config-slider-image-container">
+                    <div class="config-slider-image">
+                        <img id="config-slider-1" data-purpose="color-img" />
+                        <img id="config-slider-2" data-purpose="interior-img" />
+                    </div>
+                </div>
+                <div id="state-14-slider-right" class="config-slider-arrow"><span>&gt;</span></div>
+            </div>
+            <div class="config-slider-bottom">
+                <div class="config-slider-indicator-inactive">⬤</div>
+                <div class="config-slider-indicator-inactive">⬤</div>
+            </div>
+        </div>
+        <div id="vehicle-price" class="vehicle-price">
+            $0
+        </div>
+        <div class="config-buttons-container">
+            <div id="config-button-engine" class="config-button">
+                <div class="config-button-heading">
+                    Engine
+                </div>
+                <div class="config-button-content">
+                    <div class="config-button-image">
+                        <img id="co-image-engine" />
+                    </div>
+                    <div id="co-engine" class="config-button-description">
+                        Engine Description
+                    </div>
+                </div>
+            </div>
+            <div id="config-button-battery" class="config-button">
+                <div class="config-button-heading">
+                    Battery
+                </div>
+                <div class="config-button-content">
+                    <div class="config-button-image">
+                        <img id="co-image-battery" />
+                    </div>
+                    <div id="co-battery" class="config-button-description">
+                        Battery Description
+                    </div>
+                </div>
+            </div>
+            <div id="config-button-color" class="config-button">
+                <div class="config-button-heading">
+                    Colors
+                </div>
+                <div class="config-button-content">
+                    <div class="config-button-image">
+                        <img id="co-image-color" />
+                    </div>
+                    <div id="co-color" class="config-button-description">
+                        Color Description
+                    </div>
+                </div>
+            </div>
+            <div id="config-button-interior" class="config-button">
+                <div class="config-button-heading">
+                    Interior
+                </div>
+                <div class="config-button-content">
+                    <div class="config-button-image">
+                        <img id="co-image-interior" />
+                    </div>
+                    <div id="co-interior" class="config-button-description">
+                        Interior Description
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button id="state-14-submit" class="button-regular primary" >Save Configuration</button>
+    </div>
+    <div id="state-15" class="imageContainer hidden">
+        <!-- VEHICLE SELECTOR -->
+        <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div id="state-15-return" class="return">return</div>
+        <div class="vehicle-selection-header">
+            select another model
+        </div>
+        <div id="vehicle-choice-host"></div>
+    </div>
+    <div id="state-16" class="imageContainer hidden">
+         <!-- CONFIG MAIN PAGE -->
+         <div class="titlepic">
+            <img src="img/HeaderLogoMyElectra.png" />
+        </div>
+        <div id="state-16-return" class="return">return</div>
+        <div class="optionImage">
+            <img id="option-image" src="img/placeholder.jpg" />
+        </div>
+        <div id="optionHeader" class="options-header">
+            Item
+        </div>
+        <div id="options-subheader" class="options-subheader">
+            # options available
+        </div>
+        <div id="optionsLinkList" class="options-link-list">
+        </div>
+        <button id="state-16-confirm" class="button-regular primary" >confirm</button>
+    </div>
+    <div id="state-17" class="imageContainer hidden">
+        <!-- STAGE 3 -->
+        <div class="titlepic">
+            <div class="profilecard">
+                <div class="profilecard-title">Let's move this thing.</div>
+                <div class="profilecard-vehicle">
+                    <img id="state-17-img" src="img/hyper-color-blue-main.jpg" />
+                </div>
+            </div>
+            <div class="metric">
+                    <div class="metric-description">Current Speed</div>
+                    <div class="metric-stat">
+                        <div id="metric-cspeed" class="vehicle-card-stat-number"><span>km/h</span></div>
+                    </div>
+               
+            </div>
+            <div class="metric">
+                <div class="metric-description">Top Speed</div>
+                <div class="metric-stat">
+                    <div id="metric-mspeed" class="vehicle-card-stat-number"><span>km/h</span></div>
+                </div>
+            </div>
+            <div class="metric">
+                <div class="metric-description">Distance</div>
+                <div class="metric-stat">
+                    <div id="metric-odometer" class="vehicle-card-stat-number"><span>km</span></div>
+                </div>
+            </div>
+            <button id="state-17-start" class="button-regular primary">Start Motion Tracking</button>
+            <button id="state-17-stop" class="button-regular grey">Stop</button>
+        </div>  
+    </div>
+
+    <script type='text/javascript' src='https://electra-interactive.my.site.com/ESWelectrawebsite1732982177229/assets/js/bootstrap.min.js'></script>
+    
+</body>
+</html>
