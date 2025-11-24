@@ -1,22 +1,24 @@
 html {
-    background-color: #020307;
+    background-color: #000;
 }
 body {
     margin: 0px;
     padding: 0;
-    /*overflow: scroll;*/
-    --electra-purple: #4723EB;
+    /* Porsche Colors */
+    --porsche-red: #d5001c;
+    --porsche-black: #000000;
+    --porsche-grey: #3c3f42;
+    --porsche-white: #ffffff;
+    --electra-purple: var(--porsche-red); /* Alias for existing logic compatibility */
     background-color: #fff;
-    font-family: "Saira", sans-serif;
+    font-family: "Roboto", sans-serif;
 }
 
-
-
-#state-0 {
-    background-color: #020307;
+#state-0, #state-1, #state-13 {
+    background-color: var(--porsche-black);
 }
 
-#state-0 .titlepic {
+#state-0 .titlepic, #state-1 .titlepic, #state-7 .titlepic {
     background-image: url(img/01.jpg);
     background-size: 100%;
     background-repeat: no-repeat;
@@ -27,48 +29,11 @@ body {
     min-height: 100vh;
 }
 
-#state-1 {
-    background-color: #020307;
-}
-
-#state-1 .titlepic {
-    background-image: url(img/state-1.jpg);
-    background-size: 100%;
-    background-repeat: no-repeat;
-    padding-top: 21rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-}
-
-#state-99 .titlepic {
+#state-99 .titlepic, #state-11.titlepic {
     background-image: url(img/pause.jpg);
     background-size: 100%;
     background-repeat: no-repeat;
     padding-top: 22rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-}
-
-#state-11.titlepic {
-    background-image: url(img/pause.jpg);
-    background-size: 100%;
-    background-repeat: no-repeat;
-    padding-top: 22rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-}
-
-#state-7 .titlepic {
-    background-image: url(img/state-1.jpg);
-    background-size: 100%;
-    background-repeat: no-repeat;
-    padding-top: 21rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -87,35 +52,32 @@ body {
 }
 
 .smalltext {
-    line-height: 1.2rem;
-    font-size: 0.8rem;
-    font-optical-sizing: auto;
+    line-height: 1.4rem;
+    font-size: 0.9rem;
     font-weight: 300;
-    font-style: normal;
-    font-variation-settings: "wdth" 100;
     color: #ddd;
     padding: 0 2rem 2rem;
+    font-family: "Roboto", sans-serif;
 }
 
 .question {
     line-height: 2rem;
     font-size: 1.6rem;
-    font-family: "Josefin Sans", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 600;
-    font-style: normal;
-    font-variation-settings: "wdth" 100;
-    color: #272727;
+    font-family: "Exo 2", sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #000;
     padding: 0 3rem 1rem;
 }
 .subtext {
     line-height: 1.3rem;
-    font-size: 1.2rem;
-    font-family: "Saira", sans-serif;
-    font-weight: 100;
-    font-variation-settings: "wdth" 100;
-    color: #959595;
+    font-size: 1.1rem;
+    font-family: "Roboto", sans-serif;
+    font-weight: 300;
+    color: #666;
     padding: 0 3rem 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .question-container-wrapper {
@@ -127,10 +89,16 @@ body {
 
 .question-container {
     width: 30%;
-    border-radius: 1rem;
+    border-radius: 0.25rem; /* Sharper edges */
     margin: 1.66%;
-    box-shadow: 0px 0.3rem 1.66rem 0 rgb(0, 0, 0, 0.25);
+    box-shadow: 0px 2px 4px 0 rgb(0, 0, 0, 0.15);
     overflow: hidden;
+    background: #f9f9f9;
+    transition: transform 0.2s;
+}
+
+.question-container:active {
+    transform: scale(0.98);
 }
 
 .question-container-image {
@@ -139,35 +107,21 @@ body {
 
 .question-answer-text {
     line-height: 1.2rem;
-    font-size: 0.9rem;
-    font-family: "Josefin Sans", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
-    font-variation-settings: "wdth" 100;
-    color: #272727;
-    padding: 0.3rem;
+    font-size: 0.8rem;
+    font-family: "Exo 2", sans-serif;
+    font-weight: 600;
+    color: #000;
+    padding: 0.5rem 0.3rem;
     text-align: center;
+    text-transform: uppercase;
 }
 
-.justify {
-    text-align: justify;
-}
-
-.center {
-    text-align: center;
-}
+.justify { text-align: justify; }
+.center { text-align: center; }
 
 @keyframes pushup {
     from   { margin-top: 0; }
     to { margin-top: -100vh; }
-}
-
-.shiftup {
-    border-radius: 0 0 10% 10%;
-    animation-name: pushup;
-    animation-duration: 600ms;
-    animation-iteration-count: 1;
 }
 
 .imageContainer {
@@ -183,8 +137,8 @@ body {
     box-sizing: border-box;
 }
 .titlepic>img{
-    width: 25%;
-    margin-left: 37.5%;
+    width: 30%;
+    margin-left: 35%;
     margin-block: 1.5rem;
 }
 
@@ -194,42 +148,22 @@ body {
     flex-direction: column;
 }
 
-.spinner-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-grow: 1;
-}
-
-.scale-1 {
-    max-width: 30%;
-}
-
 .labeltext {
-    font-family: "Source Sans 3", sans-serif;
+    font-family: "Roboto", sans-serif;
     font-size: 0.8rem;
-    font-weight: 300;
-    color:#999999;
+    font-weight: 400;
+    color:#333;
 }
 
 .check {
     width: 1.5rem;
     height: 1.5rem;
     margin-right: 0.5rem;
+    accent-color: var(--porsche-red);
 }
 
 .consentbox {
     margin: 1rem 0 0 0;
-}
-
-.heading {
-    color:#ffffff;
-    font-family: "Source Sans 3", sans-serif;
-    font-size: 1.25rem;
-    box-sizing: border-box;
-    width: 100%;
-    background-color: #003a6e;
-    padding: 1rem;
 }
 
 .hidden {
@@ -238,7 +172,7 @@ body {
 
 .button-regular {
     margin-bottom: 0;
-    font-weight: 200;
+    font-weight: 600;
     text-align: center;
     vertical-align: middle;
     cursor: pointer;
@@ -246,14 +180,16 @@ body {
     background-color: unset;
     border: 0;
     white-space: nowrap;
-    font-family: "Saira", sans-serif;
+    font-family: "Exo 2", sans-serif;
     font-size: 1rem;
     line-height: 2.4rem;
-    border-radius: 3rem;
+    border-radius: 0.25rem; /* Sharper buttons */
     position: relative;
     width: 74%;
     align-self: center;
     margin-top: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .button-icon {
@@ -263,12 +199,12 @@ body {
     border: 0;
     white-space: nowrap;
     vertical-align: middle;
-    border-radius: .75rem;
+    border-radius: 0.25rem;
     position: relative;
     align-self: end;
     width: 2.5rem;
-    background-color: #8c85aa;
-    border: 1px solid var(--electra-purple);
+    background-color: #eee;
+    border: 1px solid var(--porsche-red);
     margin-bottom: .25rem;
 }
 
@@ -280,59 +216,36 @@ body {
 
 .primary {
     color: #fff;
-    background-color: var(--electra-purple);
+    background-color: var(--porsche-red);
+    transition: background-color 0.3s;
 }
+.primary:hover {
+    background-color: #a30015;
+}
+
 .secondary {
-    color: #4723eb;
+    color: var(--porsche-black);
     background-color: white;
-    border: 1px solid var(--electra-purple);
+    border: 1px solid var(--porsche-black);
 }
 
 .naked {
-    color: #B7B7B7;
-    background-color: rgb(0, 0, 0, 0);
+    color: #666;
+    background-color: transparent;
     font-size: 0.9rem;
     line-height: 1.8rem;
-}
-
-.image_taken {
-    position: absolute;
-    top: 314px;
-    left: 1153px;
-    width: 83.88px;
-    height: 83.88px;
-    border-radius: 43px;
+    text-transform: none;
 }
 
 .loading-container {
-    font-family: 'Source Sans 3';
+    font-family: 'Roboto';
     text-align: center;
     font-size: 1.5rem;
-    color: #77b53f;
+    color: var(--porsche-black);
 }
 
-.loading {
-    width: 100%;
-}
-
-.loading > img {
-    max-width: 100%;
-}
-
-.homelock{
-    height: 812px;
-    width: 375px;
-    z-index: 11;
-    position: fixed;
-}
-
-.fillavailable {
-    width: -webkit-fill-available;
-}
-
-.smaller {
-    height:85%;
-}
+.loading { width: 100%; }
+.loading > img { max-width: 100%; }
 
 .color-picker-container {
     display: flex;
@@ -349,14 +262,8 @@ body {
     position: relative;
 }
 
-#color-wheel {
-    z-index: 1;
-}
-
-#shade-selection {
-    background-color: white;
-    margin: 16%;
-}
+#color-wheel { z-index: 1; }
+#shade-selection { background-color: white; margin: 16%; }
 
 .shade-container {
     z-index: 2;
@@ -370,75 +277,54 @@ body {
     touch-action: none;
 }
 
-canvas {
-    touch-action: none;
-    margin: 10px;
-}
+canvas { touch-action: none; margin: 10px; }
 
 #color-code {
     margin-top: 20px;
     padding: 10px;
     font-size: 1.2em;
     text-align: center;
-    border: none;
+    border: 1px solid #ddd;
     background-color: #ffffff;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 #touch-indicator-wheel,
 #touch-indicator-shade {
     position: absolute;
     border-radius: 50%;
-    border: 3px solid white;
+    border: 2px solid white;
     background-color: transparent;
-    pointer-events: none; /* Ensure it doesn't interfere with touch events */
-    z-index: 3; /* Make sure it appears above the canvases */
-    display: none; /* Hidden by default */
+    pointer-events: none;
+    z-index: 3;
+    display: none;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5);
 }
 
-#touch-indicator-wheel {
-    width: 40px;
-    height: 40px;
-}
-
-#touch-indicator-shade {
-    width: 20px;
-    height: 20px;
-}
-
-.formbox {
-    padding: 1.5em;
-    display: flex;
-    flex-direction: column;
-}
+#touch-indicator-wheel { width: 40px; height: 40px; }
+#touch-indicator-shade { width: 20px; height: 20px; }
 
 .subheading {
     color:grey;
-    font-family: "Source Sans 3", sans-serif;
+    font-family: "Roboto", sans-serif;
     font-size: 1rem;
     margin-top: 1rem;
 }
 
-.formgroup {
-    display: flex;
-    flex-direction: row;
-}
-.inputgroup {
-    display: flex;
-    flex-direction: column;
-    flex-grow: 3;
-    padding: 0.1rem;
-}
+.formgroup { display: flex; flex-direction: row; }
+.inputgroup { display: flex; flex-direction: column; flex-grow: 3; padding: 0.1rem; }
 
 .label {
-    font-family: "Source Sans 3", sans-serif;
-    font-weight: 300;
-    font-size: 1rem;
+    font-family: "Exo 2", sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
     margin-top: 1rem;
+    text-transform: uppercase;
+    color: #333;
 }
 
 .formfield {
-    font-family: "Source Sans 3", sans-serif;
+    font-family: "Roboto", sans-serif;
     font-weight: 400;
     font-size: 1rem;
     padding: .6rem;
@@ -446,15 +332,11 @@ canvas {
     margin: 0.1rem 2%;
     width: 96%;
     flex-grow: 1;
-    border: 1px solid #666;
-    border-radius: 0.66rem;
+    border: 1px solid #ccc;
+    border-radius: 0.25rem;
 }
 
-.avatar-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+.avatar-container { display: flex; flex-direction: column; align-items: center; }
 
 .avatar {
     height: 35vw;
@@ -468,15 +350,13 @@ canvas {
     z-index: 1;
     display: flex;
     position: relative;
+    border: 2px solid #ddd;
 }
 .avatar>input {
     cursor: pointer;
     height: 100%;
     z-index: 99;
-    /*Opacity settings for all browsers*/
     opacity: 0;
-    -moz-opacity: 0;
-    filter:progid:DXImageTransform.Microsoft.Alpha(opacity=0)
 }
 .avatar::before {
     content: "";
@@ -489,19 +369,17 @@ canvas {
     background-size: cover;
 }
 
-.hero > img {
-    width: 100%;
-}
+.hero > img { width: 100%; }
 
 .profilecard {
-display: flex;
-width: 80%;
-margin: 5% 10%;
-background: #fff;
-border-radius: 1rem;
-box-shadow: 0.2rem 0.2rem 0.1rem 1rem rgb(0, 0, 0, 0.25);
-position: relative;
-flex-direction: column;
+    display: flex;
+    width: 80%;
+    margin: 5% 10%;
+    background: #fff;
+    border-radius: 0.25rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    position: relative;
+    flex-direction: column;
 }
 .profilecard-avatar {
     height: 30vw;
@@ -515,28 +393,29 @@ flex-direction: column;
     top: -15vw;
     left: 25vw;
     border: 0.3rem solid white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
 }
 .profilecard-title {
     margin-top: 21vw;
     font-size: 1.4rem;
-    font-family: "Josefin Sans";
+    font-family: "Exo 2";
     text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 .profilecard-text {
     margin-top: 0.6rem;
     font-size: 0.9rem;
-    font-family: 'Saira';
+    font-family: 'Roboto';
     text-align: center;
-    font-weight: 200;
+    font-weight: 300;
 }
 .profilecard-vehicle > img{
     width: 100%;
     margin-bottom: 0.5rem;
 }
 
-#state-13.imageContainer {
-    background-color: #020307;
-}
+#state-13.imageContainer { background-color: #000; }
 
 #state-13 .titlepic {
     background-image: url(img/state-1.jpg);
@@ -554,130 +433,69 @@ flex-direction: column;
     top: 1rem;
     left: 20%;
     width: 60%;
-    background-color: #ff007c;
+    background-color: var(--porsche-red);
     color: white;
     font-size: small;
     font-family: 'Courier New', Courier, monospace;
-    border-radius: 1rem;
+    border-radius: 0.25rem;
     z-index: 10000;
     text-align: center;
 }
 
 .cta {
-    font-family: "Just Me Again Down Here", cursive;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 1.6rem;
+    font-family: "Exo 2", sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 1.2rem;
     width: 100%;
     text-align: center;
     padding-inline: 3rem;
     box-sizing: border-box;
+    color: var(--porsche-red);
+    margin-top: 1rem;
 }
 
-.vehicle-image > img {
-    width: 100%;
-} 
+.vehicle-image > img { width: 100%; }
 
 .vehicle-title {
-    font-family: 'Josefin sans';
-    font-size: 1.3rem;
+    font-family: 'Exo 2';
+    font-size: 1.5rem;
     text-align: center;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .vehicle-price {
-    font-family: 'Saira';
+    font-family: 'Roboto';
     font-size: smaller;
-    font-weight: 300;
+    font-weight: 400;
     color: grey;
     margin: 0.8rem 0 0 0;
     text-align: center;
 }
 
 .legal-text {
-    font-family: 'Saira';
-    font-weight: 200;
+    font-family: 'Roboto';
+    font-weight: 300;
     padding: 0.4rem 2.8rem;
-    font-size: 0.75rem;
-    text-align: justify;
-}
-
-.why-button {
-    margin: 1rem 2.8rem;
-    border-radius: 16px;
-    box-shadow: 7px 4px 12px 0 rgb(0,0,0,0.15);
-    overflow: hidden;
-}
-
-.why-button-heading {
-    display: flex;
-    flex-direction: row;
-    box-shadow: 0 4px 8px rgb(0, 0, 0, 0.05);
-    justify-content: space-between;
-}
-
-.why-headline {
-    font-family: 'Saira';
-    font-size: 0.9rem;
-    color: #999999;
-    line-height: 32px;
-    margin-left: 8px;
-}
-
-.why-q {
-    width: 31px;
-    padding: 0 0 0 1px;
-    height: 32px;
-    line-height: 32px;
+    font-size: 0.65rem;
     text-align: center;
-    border: 1px solid #DFDFDF;
-    border-radius: 50%;
-    font-family: 'Saira';
-    font-weight: 600;
-    color: #CDCDCD;
-    box-shadow: 4px 0px 8px 0 rgb(0,0,0,0.11);
-    margin-left: 8px;
-}
-
-.noshadow {
-    border: unset;
-    box-shadow: unset;
-}
-
-@keyframes extend {
-    from   { 
-        height: 0px;
-        padding: 0 8px;
-        color: rgb(128, 128, 128, 0);
-    }
-    to { height: 200px;
-        padding: 8px;
-        color: rgb(128, 128, 128, 1); }
-}
-
-.why-button-body {
-    font-size: small;
-    font-family: 'Saira';
-    color: #555555;
-    border-top: 0.5px solid #DCDCDC;
-    padding: 8px;
-    animation-name: extend;
-    animation-duration: 600ms;
-    animation-timing-function: ease-in;
-    animation-iteration-count: 1;
-    height: auto;
-    box-sizing: border-box;
+    color: #999;
 }
 
 .return {
-    font-family: 'Saira';
+    font-family: 'Exo 2';
     font-size: 0.8rem;
     text-align: center;
-    border-top: 0.5px solid #B7B7B7;
-    border-bottom: 0.5px solid #B7B7B7;
-    color: #B7B7B7;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    color: #666;
     width: 100%;
     padding: 0.5rem;
     position: relative;
+    text-transform: uppercase;
+    font-weight: 600;
 }
 
 .return::before {
@@ -686,17 +504,10 @@ flex-direction: column;
     left: 1.5rem;
     font-size: 1rem;
     font-weight: 600;
-    color: #B7B7B7;
+    color: var(--porsche-red);
 }
 
-@keyframes slide {
-    from   { 
-        left: 0;
-    }
-    to { 
-        left: 100vw;
-     }
-}
+@keyframes slide { from { left: 0; } to { left: 100vw; } }
 
 .slideright {
     position: absolute;
@@ -708,14 +519,7 @@ flex-direction: column;
     animation-timing-function: ease-out;
     animation-iteration-count: 1;
 }
-@keyframes slidel {
-    from   { 
-        left: 0;
-    }
-    to { 
-        left: -100vw;
-     }
-}
+@keyframes slidel { from { left: 0; } to { left: -100vw; } }
 
 .slideleft {
     position: absolute;
@@ -730,30 +534,32 @@ flex-direction: column;
 
 .pageheader {
     padding-left: 2rem;
-    font-size: 1rem;
-    font-family: 'Saira';
-    font-weight: 400;
-    color: #010101;
+    font-size: 0.9rem;
+    font-family: 'Exo 2';
+    font-weight: 600;
+    color: #666;
     width: 100%;
     margin-top: 0.4rem;
+    text-transform: uppercase;
 }
 
 .vehicle-header {
-    font-family: 'Josefin sans';
-    font-size: 1.66rem;
-    font-weight: 800;
+    font-family: 'Exo 2';
+    font-size: 1.8rem;
+    font-weight: 900;
     text-align: left;
     padding-left: 2rem;
     width: 100%;
     margin-top: 0.4rem;
+    text-transform: uppercase;
 }
 
 .vehicle-subheader {
     padding-left: 1rem;
-    font-family: 'Saira';
+    font-family: 'Roboto';
     font-weight: 400;
     font-size: 0.8rem;
-    color: #010101;
+    color: #333;
     max-width: 96%;
     margin-top: 0.4rem;
 }
@@ -762,7 +568,7 @@ flex-direction: column;
     width: 100%;
     display: flex;
     flex-direction: column;
-    color:#666666;
+    color:#333;
     margin-top: 0.66rem;
 }
 
@@ -785,6 +591,7 @@ flex-direction: column;
     text-align: center;
     font-size: 2rem;
     transform: scale(.5, 1.2);
+    color: var(--porsche-red);
 }
 
 .config-slider-image-container {
@@ -802,17 +609,19 @@ flex-direction: column;
 .config-slider-image > img {
     width: 100%;
     height: auto;
-    border-radius: 1rem;
+    border-radius: 0.25rem;
 }
 .config-slider-indicator-active {
     line-height: 1rem;
     font-size: 0.7rem;
     margin-right: 0.4rem;
+    color: var(--porsche-red);
 }
 .config-slider-indicator-inactive {
     line-height: 1rem;
     font-size: 0.5rem;
     margin-right: 0.4rem;
+    color: #ccc;
 }
 
 .config-buttons-container {
@@ -830,16 +639,19 @@ flex-direction: column;
     width:42.5%;
     height: 6rem;
     margin: 0.25rem;
-    border-radius: 0.75rem;
+    border-radius: 0.25rem;
     border: 1px solid #E3E3E3;
     padding: 0.5rem;
     position: relative;
+    background: #fdfdfd;
 }
 
 .config-button-heading {
     width: 100%;
-    font-size: 0.85rem;
-    color: var(--electra-purple);
+    font-size: 0.8rem;
+    color: var(--porsche-red);
+    font-weight: 700;
+    text-transform: uppercase;
 }
 .config-button-heading::after {
     content: ">";
@@ -849,7 +661,7 @@ flex-direction: column;
     font-size: 1rem;
     transform: scale(.5, 1.2);
     font-weight: 600;
-    color: #666;
+    color: #999;
 } 
 
 .config-button-content {
@@ -871,26 +683,26 @@ flex-direction: column;
     width: 3rem;
     height: 3rem;
     border-radius: 50%;
+    border: 1px solid #eee;
 }
 
 .config-button-description {
     width: 67%;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: #010101;
     padding: 0 0 0 0.5rem;
     box-sizing: border-box;
     margin: auto;
+    font-family: 'Roboto';
 }
 
-.optionImage {
-    width:100%
-}
+.optionImage { width:100% }
 .optionImage > img {
     width: 80%;
-    border-radius: 0.75rem;
+    border-radius: 0.25rem;
     margin: 1rem 0 0 10%;
-    box-shadow: 4px 4px 16px 0 rgb(0,0,0,0.1);
+    box-shadow: 0px 4px 10px 0 rgb(0,0,0,0.1);
 }
 
 .options-link-list {
@@ -903,7 +715,7 @@ flex-direction: column;
 .button-content {
     display: flex;
     align-items: center;
-    border-radius: 0.75rem;
+    border-radius: 0.25rem;
     padding: 0.75rem;
     background: white;
 }
@@ -916,21 +728,16 @@ flex-direction: column;
     overflow: hidden;
 }
 
-.text-content {
-    display: flex;
-    flex-direction: column;
-}
+.text-content { display: flex; flex-direction: column; }
 
 .product-name {
     font-weight: 600;
     font-size: 0.9rem;
-    color: #333;
+    color: #000;
+    font-family: 'Exo 2';
 }
 
-.product-price {
-    font-size: 0.8rem;
-    color: #666;
-}
+.product-price { font-size: 0.8rem; color: #666; font-family: 'Roboto'; }
 
 .checkmark {
     position: absolute;
@@ -938,8 +745,8 @@ flex-direction: column;
     right: 0rem;
     width: 32px;
     height: 32px;
-    background-color: var(--electra-purple);
-    border-radius: 2px 12px;
+    background-color: var(--porsche-red);
+    border-radius: 0 0.25rem 0 4px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -954,22 +761,23 @@ flex-direction: column;
 
 .vehicle-price {
     font-weight: 600;
-    font-size: 0.85rem;
-    color: #010101;
+    font-size: 1rem;
+    color: #000;
     margin: 0.8rem auto 0;
 }
 
 .button-border {
     padding: 1px;
-    border-radius: 0.75rem;
+    border-radius: 0.25rem;
     background: rgb(227,227,227);
-    box-shadow: 2px 2px 8px 0 rgb(0, 0, 0, 0.1);
+    box-shadow: 0 2px 5px 0 rgb(0, 0, 0, 0.05);
     position: relative;
     margin-bottom: 0.625rem;
 }
 
 .button-border-selected {
-    background: linear-gradient(90deg, rgba(227,227,227,1) 0%, rgba(71,35,235,1) 100%);
+    background: linear-gradient(90deg, #ccc 0%, var(--porsche-red) 100%);
+    border: 1px solid var(--porsche-red);
 }
 
 .options-subheader {
@@ -978,56 +786,59 @@ flex-direction: column;
     padding: 0 1rem 0.5rem 1rem;
     font-weight: 400;
     font-size: 0.8rem;
-    color: #010101;
+    color: #666;
+    text-transform: uppercase;
 }
 
 .options-header {
-    font-family: 'Josefin sans';
-    font-size: 1rem;
-    font-weight: 600;
+    font-family: 'Exo 2';
+    font-size: 1.2rem;
+    font-weight: 700;
     text-align: left;
     padding: 0.8rem 1rem 0.5rem 1rem;
     width: 100%;
     box-sizing: border-box;
+    text-transform: uppercase;
 }
 
 .vehicle-selection-header {
-    font-family: 'Josefin sans';
+    font-family: 'Exo 2';
     font-size: 1.5rem;
-    font-weight: 600;
+    font-weight: 700;
     text-align: center;
     margin: 1.5rem auto;
     width: 100%;
     box-sizing: border-box;
+    text-transform: uppercase;
 }
 .vehicle-card{
     display: flex;
     padding: 1rem;
     width: 90%;
     background-color: white;
-    box-shadow: 4px 4px 16px 0 rgb(0, 0, 0, .12);
+    box-shadow: 0 2px 10px 0 rgb(0, 0, 0, .1);
     flex-direction: column;
     margin: 0.5rem 5% 1rem;
     box-sizing: border-box;
-    border-radius: 1rem;
+    border-radius: 0.25rem;
 }
 
-.vehicle-card > img {
-    width: auto;
-}
+.vehicle-card > img { width: auto; }
 
 .vehicle-card-header{
-    font-family: 'Josefin sans';
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: 'Exo 2';
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
 }
-.vehicle-card-price{
-    font-weight: 200;
-}
+.vehicle-card-price{ font-weight: 300; color: #555; }
 .vehicle-card-stats{
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    margin-top: 1rem;
+    border-top: 1px solid #eee;
+    padding-top: 0.5rem;
 }
 .vehicle-card-stat{
     display: flex;
@@ -1035,47 +846,46 @@ flex-direction: column;
     align-items: center;
 }
 .vehicle-card-stat-number{
-    font-size: 1.5rem;
-    transform: scale(1, 1.25);
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Exo 2';
 }
-.vehicle-card-stat-number > span {
-    font-size: 1rem;
-}
+.vehicle-card-stat-number > span { font-size: 0.8rem; font-weight: 400; color: #666; margin-left: 2px; }
 .vehicle-card-stat-description{
-    font-size: 0.875rem;
-    margin-top: -0.5rem;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: #888;
 }
 
-#vehicle-choice-host {
-    width: 100%;
-}
+#vehicle-choice-host { width: 100%; }
 
 .metric {
     padding: .5rem;
     background-color: white;
-    border-radius: .75rem;
+    border-radius: 0.25rem;
     margin-bottom: 1rem;
     width: 80%;
-    box-shadow: 0.2rem 0.2rem 0.1rem 1rem rgb(0, 0, 0, 0.25);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
     position: relative;
     box-sizing: border-box;
     display: flex;
     align-items: center;
+    border-left: 4px solid var(--porsche-red);
 }
 
 .metric-description {
     width: 40%;
     text-align: right;
-    font-family: 'Josefin sans';
-    font-size: 1.25rem;
+    font-family: 'Exo 2';
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding-right: 1rem;
 }
 
-.metric-stat {
-    width: 60%;
-    text-align: center;
-}
+.metric-stat { width: 60%; text-align: center; }
 
 .grey {
-    background-color: #5B576B;
-    color: #aaa;
+    background-color: #333;
+    color: #fff;
 }

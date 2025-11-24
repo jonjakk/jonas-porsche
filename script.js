@@ -2,8 +2,7 @@ document.addEventListener("DOMContentLoaded", async function() {
 
     //proxy
     const proxy = 'https://abc-proxy-2552551e6d2c.herokuapp.com/'
-    //old proxy 'https://electra-proxy-360ce51430a3.herokuapp.com/';
-    //old proxy https://stark-retreat-55191-aeea223e410a.herokuapp.com/
+    
     //config
     const config = {
         vehicle: "sport",
@@ -13,34 +12,35 @@ document.addEventListener("DOMContentLoaded", async function() {
         interior: "1"
     }
 
+    // PORSCHE COLOR PALETTE MAPPED TO LOGIC KEYS
     const global_color_options = [
         {
-            option_name : "Walter White",
+            option_name : "Carrara White Metallic",
             option_base_name : "white",
             price: 0
         },
         {
-            option_name : "Hyper Deep Blue Silver",
+            option_name : "Gentian Blue Metallic",
             option_base_name : "bluesilver",
             price: 2400
         },
         {
-            option_name : "Midnight Blue",
+            option_name : "Deep Sea Blue",
             option_base_name : "blue",
             price: 0
         },
         {
-            option_name : "In Your Face Orange",
+            option_name : "Lava Orange",
             option_base_name : "orange",
             price: 0
         },
         {
-            option_name : "Silent Green",
+            option_name : "Oak Green Metallic",
             option_base_name : "green",
             price: 0
         },
         {
-            option_name : "Void Matte Black Nano",
+            option_name : "Jet Black Metallic",
             option_base_name : "black",
             price: 3200
         }
@@ -48,196 +48,208 @@ document.addEventListener("DOMContentLoaded", async function() {
     ];
 
     const config_definition = [
-        {   vehicle_title : "hyper",
+        {   
+            // MAPPED TO PORSCHE 911 GT3 RS
+            vehicle_title : "hyper", // Keep key for image loading compatibility
             vehicle_ai_title : "sport",
-            tagline : "Hyper sports racing car with 242 miles of range and 0-60 from 2.8s with 640 Horse Power",
-            base_price : 179800,
+            display_name: "911 GT3 RS",
+            tagline : "Motorsport technology meets the road. 4.0-liter high-revving naturally aspirated engine.",
+            base_price : 241300,
             stats : [
-                { unit: "2.8",
+                { unit: "2.7",
                     uom: "s",
-                    description: "0 - 60 mph"},
-                { unit: "162",
-                    uom: "mph",
+                    description: "0 - 100 km/h"},
+                { unit: "296",
+                    uom: "km/h",
                     description: "Top speed"},
-                { unit: "242",
-                    uom: "mi",
-                    description: "Average Range"}
+                { unit: "525",
+                    uom: "PS",
+                    description: "Power"}
             ],
             engine_options : [{
-                option_name : "Hyper Tech Pro 640HP",
+                option_name : "4.0L NA Flat-Six",
                 option_base_name : "1",
                 price: 0
             },
             {
-                option_name : "Hyper Tech Ultimate 820HP",
+                option_name : "Weissach Package",
                 option_base_name : "2",
                 price: 34600
             }],
             battery_options : [{
-                option_name : "84kWh High Performance",
+                option_name : "Standard Lightweight",
                 option_base_name : "1",
                 price: 0
             },
             {
-                option_name : "108kWh Iron Man Performance",
+                option_name : "Li-Ion Starter Battery",
                 option_base_name : "2",
-                price: 7800
+                price: 1500
             }],
             color_options : global_color_options,
             interior_options : [{
-                option_name : "Plain Batmobile Black",
+                option_name : "Race-Tex / Black",
                 option_base_name : "1",
                 price: 0
             },{
-                option_name : "Eco Sustainable High Speed",
+                option_name : "Leather / Guards Red Stitching",
                 option_base_name : "2",
                 price: 5400
             },
             {
-                option_name : "Cleanroom White",
+                option_name : "Club Leather Truffle Brown",
                 option_base_name : "3",
                 price: 2800
             }]
         },
-        {   vehicle_title : "sedan",
+        {   
+            // MAPPED TO PORSCHE TAYCAN TURBO S
+            vehicle_title : "sedan", // Keep key for image loading
             vehicle_ai_title : "luxury",
-            tagline : "The ultimate electric luxury experience. Slick look, comfortable as peach and dynamic as you would not expect.",
-            base_price : 102400,
+            display_name: "Taycan Turbo S",
+            tagline : "Pure emotion and maximum electric performance.",
+            base_price : 209000,
             stats : [
-                { unit: "4.7",
+                { unit: "2.4",
                     uom: "s",
-                    description: "0 - 60 mph"},
-                { unit: "158",
-                    uom: "mph",
+                    description: "0 - 100 km/h"},
+                { unit: "260",
+                    uom: "km/h",
                     description: "Top speed"},
-                { unit: "320",
-                    uom: "mi",
-                    description: "Average Range"}
+                { unit: "938",
+                    uom: "PS",
+                    description: "Overboost"}
             ],
             engine_options : [{
-                option_name : "Smooth Sailing 340HP",
+                option_name : "Dual Motor AWD",
                 option_base_name : "1",
                 price: 0
             },
             {
-                option_name : "Super Sport 450HP",
+                option_name : "Performance Plus",
                 option_base_name : "2",
-                price: 34600
+                price: 12000
             }],
             battery_options : [{
-                option_name : "84kWh High Performance",
+                option_name : "Performance Battery Plus",
                 option_base_name : "1",
                 price: 0
             },
             {
-                option_name : "108kWh Iron Man Performance",
+                option_name : "Intelligent Range Manager",
                 option_base_name : "2",
-                price: 7800
+                price: 800
             }],
             color_options : global_color_options,
             interior_options : [{
-                option_name : "Diamond White",
+                option_name : "Leather Free Black",
                 option_base_name : "1",
                 price: 0
             },{
-                option_name : "Sophisticated Night Hawk",
+                option_name : "Olea Club Leather",
                 option_base_name : "2",
                 price: 5400
             }]
         },
-        {   vehicle_title : "van",
+        {   
+            // MAPPED TO PORSCHE CAYENNE / VISION RENNDIENST CONCEPT
+            vehicle_title : "van", // Keep key for image loading
             vehicle_ai_title : "van",
-            tagline : "The ultimate adventure vehicle. Sleeps up to 4 when converted, 4WD to tackle any terrain.",
+            display_name: "Cayenne (Adventure Spec)",
+            tagline : "The quintessential sports car for five. Off-road ready.",
             base_price : 82300,
             stats : [
-                { unit: "7.9",
+                { unit: "4.7",
                     uom: "s",
-                    description: "0 - 60 mph"},
-                { unit: "125",
-                    uom: "mph",
+                    description: "0 - 100 km/h"},
+                { unit: "248",
+                    uom: "km/h",
                     description: "Top speed"},
-                { unit: "300",
-                    uom: "mi",
-                    description: "Average Range"}
+                { unit: "463",
+                    uom: "km",
+                    description: "Range"}
             ],
             engine_options : [{
-                option_name : "Heavy Duty 4WD 320HP",
+                option_name : "3.0L V6 Turbo",
                 option_base_name : "1",
                 price: 0
             },
             {
-                option_name : "All Terrain 4WD 490HP",
+                option_name : "4.0L V8 Twin-Turbo",
                 option_base_name : "2",
                 price: 12700
             }],
             battery_options : [{
-                option_name : "84kWh High Performance",
+                option_name : "Standard",
                 option_base_name : "1",
                 price: 0
             },
             {
-                option_name : "Autonomous End Of Days 198kWh",
+                option_name : "E-Hybrid System",
                 option_base_name : "2",
-                price: 28000
+                price: 5000
             }],
             color_options : global_color_options,
             interior_options : [{
-                option_name : "Supernova Light",
+                option_name : "Standard Interior Black",
                 option_base_name : "1",
                 price: 0
             },{
-                option_name : "Easy Rider Cream",
+                option_name : "Leather Interior Beige",
                 option_base_name : "2",
                 price: 5400
             },
             {
-                option_name : "Nomadland Global Punk",
+                option_name : "Club Leather w/ Cross Stitching",
                 option_base_name : "3",
                 price: 6100
             }]
         },
-        {   vehicle_title : "suv",
+        {   
+            // MAPPED TO PORSCHE MACAN ELECTRIC
+            vehicle_title : "suv", // Keep key for image loading
             vehicle_ai_title : "suv",
-            tagline : "Amazing to go shopping, amazing to go golfing, and capable of navigating the harsh winter woods in the countryside!",
-            base_price : 74200,
+            display_name: "Macan Electric",
+            tagline : "Keep your essence. The first all-electric SUV from Porsche.",
+            base_price : 78800,
             stats : [
-                { unit: "5.8",
+                { unit: "5.2",
                     uom: "s",
-                    description: "0 - 60 mph"},
-                { unit: "138",
-                    uom: "mph",
+                    description: "0 - 100 km/h"},
+                { unit: "220",
+                    uom: "km/h",
                     description: "Top speed"},
-                { unit: "342",
-                    uom: "mi",
-                    description: "Average Range"}
+                { unit: "613",
+                    uom: "km",
+                    description: "WLTP Range"}
             ],
             engine_options : [{
-                option_name : "Terrain Tech Drive 330HP",
+                option_name : "Macan 4 Powertrain",
                 option_base_name : "1",
                 price: 0
             },
             {
-                option_name : "Ultimate Mountain Drive 520HP",
+                option_name : "Macan Turbo Powertrain",
                 option_base_name : "2",
                 price: 34600
             }],
             battery_options : [{
-                option_name : "89kWh High Performance",
+                option_name : "100 kWh Performance Battery",
                 option_base_name : "1",
                 price: 0
             },
             {
-                option_name : "112kWh Iron Man Performance",
+                option_name : "High Voltage Booster",
                 option_base_name : "2",
                 price: 7800
             }],
             color_options : global_color_options,
             interior_options : [{
-                option_name : "Chestnut Deluxe",
+                option_name : "Leather Package Black",
                 option_base_name : "1",
                 price: 0
             },{
-                option_name : "Ultimate Black",
+                option_name : "Extended Leather Chalk",
                 option_base_name : "2",
                 price: 5400
             }]
@@ -302,7 +314,6 @@ document.addEventListener("DOMContentLoaded", async function() {
     let userColor = '#999999';
     
     window.addEventListener('popstate', function (event) {
-        // Log the state data to the console
         if(global_state_history[global_state_history.length - 2]){
             if(event.state === global_state_history[global_state_history.length - 2]){
                 slideState(event.state, true, true);
@@ -310,7 +321,6 @@ document.addEventListener("DOMContentLoaded", async function() {
                 slideStateLeft(event.state, false, true);
             }
         }
-        
     });
 
     getIpGeoLocation();
@@ -324,10 +334,8 @@ document.addEventListener("DOMContentLoaded", async function() {
             sc.setAttribute("src", dc_domain);
             sc.setAttribute("type", "text/javascript");
             document.head.appendChild(sc);
-            //sendWebEvent();
             console.log("webSdk script attached");
         })();
-        
     }
     
 
@@ -335,9 +343,7 @@ document.addEventListener("DOMContentLoaded", async function() {
         location.reload();
     }, false);
 
-    /*
-        check global demostate
-    */
+    /* check global demostate */
     let demostate;
     let democohort;
     if(DEV_MODE){ 
@@ -352,40 +358,17 @@ document.addEventListener("DOMContentLoaded", async function() {
     log("demostate response " + demostate,"main","#f2018f");
     switch (demostate) {
         case DEMO_STATE_OFF:
-
-          ///////////////////////////////////
-         //         DEMO OFF              //
-        ///////////////////////////////////
-
             log("demostate is " + demostate, "main", "#f2018f");
-            //setState(STATE_PAUSE);
             setState(STATE_PAUSE);
             break;
     
         case DEMO_STATE_STAGE1:
-
-          ///////////////////////////////////
-         //         STAGE 1               //
-        ///////////////////////////////////
-
             log("demostate is " + demostate, "main", "#f2018f");
             STARTING_STATE = STATE_START_SCREEN;
-    
-            // Check current state from cookie
-            /*
-            let startingStateFromCookie = getCookie(COOKIE_NAME_STATE);
-            if (startingStateFromCookie !== "") {
-                STARTING_STATE = startingStateFromCookie;
-            } else {
-                setCookie(COOKIE_NAME_STATE, STARTING_STATE, 365);
-            }
-            */
             setState(STARTING_STATE);
     
             document.getElementById("state-0-consent").addEventListener("click", event => {
-                
                 if(consent())setState(STATE_SURVEY_1);
-                
             }, false);
             
             document.getElementById("state-0-noconsent").addEventListener("click", event => {
@@ -451,20 +434,13 @@ document.addEventListener("DOMContentLoaded", async function() {
             }, false);
             break;
 
-      ///////////////////////////////////
-     //         STAGE 2               //
-    ///////////////////////////////////
-
         case DEMO_STATE_STAGE2:
-
             stage2actions();
             break;
-          ///////////////////////////////////
-         //         STAGE 3               //
-        ///////////////////////////////////
+
         case DEMO_STATE_STAGE3:
-        stage3actions();
-        break;
+            stage3actions();
+            break;
         default:
             log("Unknown demostate: " + demostate, "main", "#ff0000");
             break;
@@ -488,11 +464,9 @@ document.addEventListener("DOMContentLoaded", async function() {
     
     async function stage2actions(){
         let affinity;
-        //check if we have salesforce interactions
         if(typeof SalesforceInteractions === 'undefined'){
             initEmbeddedMessaging();
         }
-        //set event listeners
         document.getElementById("file-input").addEventListener("change", event => {loadUserImage()}, false);
         document.getElementById("state-12-submit").addEventListener("click", async event => {
             setState(STATE_LOADING,false,false);
@@ -511,10 +485,6 @@ document.addEventListener("DOMContentLoaded", async function() {
             getGeoLocation();
             
         });
-        /*document.getElementById("state-8-why").addEventListener("click", event => {
-            document.querySelector(".why-button-body").classList.toggle("hidden");
-            document.querySelector(".why-q").classList.toggle("noshadow");
-        });*/
         document.getElementById("state-14-return").addEventListener("click",event => {
             slideState(global_state_history[global_state_history.length - 2],true);
         });
@@ -581,7 +551,6 @@ document.addEventListener("DOMContentLoaded", async function() {
                 } else {
                     window.addEventListener("onEmbeddedMessagingReady", () => {
                         console.log("Received the onEmbeddedMessagingReady event…");
-                        // Send data to Salesforce
                         embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({"cookieId" : SalesforceInteractions.getAnonymousId()});
                     
                     });
@@ -596,14 +565,9 @@ document.addEventListener("DOMContentLoaded", async function() {
                 "vehicle": "van", 
                 "color": "white", 
                 "cta": "Embrace adventure and luxury with our electric camper van.", 
-                "reason": "I don't know why I proposed this vehicle to you. I did not recognize your cookie Id." }
+                "reason": "Default proposal." }
                 initStage2StartScreen(affinity);
                 setState(STATE_START_ROUND_2);
-
-                /*
-                document.getElementById("error").innerHTML = "Error retrieving affinities";
-                setState(STATE_ERROR);
-                */
             }
         } else {
             log("SalesforceInteractions not set", "main", "#ff0000",true);
@@ -614,7 +578,7 @@ document.addEventListener("DOMContentLoaded", async function() {
                     vehicle: "luxury",
                     color: "green",
                     cta: "Experience unparalleled comfort and elegance.",
-                    reason: "Based on your preference for a lavish garden and a relaxing trip to the Caribbean, it seems you value comfort and sophistication. The luxury sedan will provide you with a refined driving experience. Additionally, your color preference aligns with the green option."
+                    reason: "Based on your preference for a lavish garden."
                     }
                 initStage2StartScreen(affinity);
                 initConfig(affinity.vehicle, affinity.color);
@@ -631,7 +595,6 @@ document.addEventListener("DOMContentLoaded", async function() {
         let latest_config;
         log("demostate is " + demostate, "main", "#f2018f");
     
-        // Add event listeners for start and stop buttons
         document.getElementById("state-17-start").addEventListener("click", event => {
             startTracking();
         }, false);
@@ -641,11 +604,8 @@ document.addEventListener("DOMContentLoaded", async function() {
     
         setState(STATE_LOADING, false, false);
     
-        // Awaitable timeout
         await new Promise(resolve => setTimeout(resolve, 500));
-        log("timeout done", "stage3actions", "#00ffdd");
     
-        // Check for SalesforceInteractions and process accordingly
         if (SalesforceInteractions !== undefined) {
             try {
                 latest_config = await getConfig(SalesforceInteractions.getAnonymousId());
@@ -677,15 +637,12 @@ document.addEventListener("DOMContentLoaded", async function() {
         }
     }
     
-    // Helper function to handle errors and set the state to error
     function handleError(message) {
         log(message, "main", "#ff0000", true);
         document.getElementById("error").innerHTML = message;
         setState(STATE_ERROR);
     }
     
-
-    //check demostatae
     async function checkDemoState(stageLock){
         const demosettings = await getDemoStateNew();
         log("demosettings = " + JSON.stringify(demosettings),"main","#ff00ff");
@@ -710,9 +667,7 @@ document.addEventListener("DOMContentLoaded", async function() {
            }
     }
     
-
     // slider stuff
-
     let slideIndex = 0;
     const slides = document.querySelectorAll(".config-slider-image img");
     const dots = document.querySelectorAll(".config-slider-bottom div");
@@ -725,19 +680,15 @@ document.addEventListener("DOMContentLoaded", async function() {
         document.querySelector(".config-slider-image").appendChild(firstSlide);
         document.querySelector(".config-slider-image").insertBefore(lastSlide, slides[0]);
         
-        // Set initial position to show the first actual slide
         document.querySelector(".config-slider-image").style.transform = `translateX(-100%)`;
     }
 
     function showSlide(index) {
         const slidesContainer = document.querySelector(".config-slider-image");
-    
         slidesContainer.style.transition = 'transform 0.5s ease-in-out';
         slidesContainer.style.transform = `translateX(${-index * 100}%)`;
-    
         slideIndex = index;
     
-        // After the transition, reset the position without animation for infinite effect
         slidesContainer.addEventListener('transitionend', () => {
             if (slideIndex === 0) {
                 slidesContainer.style.transition = 'none';
@@ -749,10 +700,7 @@ document.addEventListener("DOMContentLoaded", async function() {
                 slidesContainer.style.transform = `translateX(-100%)`;
             }
         });
-
-        // Update dot indicators
         updateDots();
-
     }
 
     function updateDots() {
@@ -767,40 +715,31 @@ document.addEventListener("DOMContentLoaded", async function() {
             }
         });
     }
-    
 
     function plusSlides(n) {
         showSlide(slideIndex + n);
     }
 
-    // Show the first slide initially
     initSlider();
     showSlide(slideIndex + 1);
 
-    
-    // state management
     function setState(newState, backward = false, logInHistory = true) {
         if(state===newState)return;
         console.log("setState(" + newState + ")");
         if(logInHistory){
             updateURL(newState, backward);
-            //sendMessage(cookieId,newState);
             if(backward){
                 global_state_history.pop();  
               } else {
                 global_state_history.push(newState);
               } 
         }
-        //setCookie(COOKIE_NAME_STATE, newState, 365);
-        
-        //state specific actions
-        
         document.getElementById("state-"+state).classList.add("hidden");
         document.getElementById("state-"+newState).classList.remove("hidden");
         state = newState;
         setTimeout(() => {
             setBodyDimensions();
-        }, 200); // 200 milliseconds = 0.2 seconds delay
+        }, 200);
     }
 
     function slideState(newState, backward = false, browserButton = false) {
@@ -812,16 +751,13 @@ document.addEventListener("DOMContentLoaded", async function() {
           } else {
             global_state_history.push(newState);
           } 
-        //setCookie(COOKIE_NAME_STATE, newState, 365);
-        //sendMessage(cookieId,newState);
-        //state specific actions
         const oldstate = state;
         document.getElementById("state-"+state).classList.add("slideright");
         document.getElementById("state-"+newState).classList.remove("hidden");
         
         setTimeout(() => {
             setBodyDimensions();
-        }, 200); // 200 milliseconds = 0.2 seconds delay
+        }, 200);
         setTimeout(() => {
             document.getElementById("state-"+oldstate).classList.add("hidden");
             document.getElementById("state-"+oldstate).classList.remove("slideright");
@@ -838,16 +774,13 @@ document.addEventListener("DOMContentLoaded", async function() {
           global_state_history.push(newState);
         } 
         console.log("setState(" + newState + ")");
-        //setCookie(COOKIE_NAME_STATE, newState, 365);
-        //sendMessage(cookieId,newState);
-        //state specific actions
         const oldstate = state;
         document.getElementById("state-"+state).classList.add("slideleft");
         document.getElementById("state-"+newState).classList.remove("hidden");
         
         setTimeout(() => {
             setBodyDimensions();
-        }, 200); // 200 milliseconds = 0.2 seconds delay
+        }, 200);
         setTimeout(() => {
             document.getElementById("state-"+oldstate).classList.add("hidden");
             document.getElementById("state-"+oldstate).classList.remove("slideleft");
@@ -861,37 +794,31 @@ document.addEventListener("DOMContentLoaded", async function() {
         : window.history.pushState(state, '', currentUrl+"?state="+state+"&u="+configuser);
     }
   
-
     function consent(){
         response = true;
         console.log("consent clicked");
         cookieId = SalesforceInteractions?.getAnonymousId();
         
-        
             if(cookieId === ""){
-                document.getElementById("error").innerHTML = "tracking cookie could not be set. Either you have cookies deactivated or an adblocker active. Switch off the adBlocker and enable cookies if you want to participate in this demo";
-                log("tracking cookie could not be set. Either you have cookies deactivated or an adblocker active. Switch off the adBlocker and enable cookies if you want to participate in this demo","consent","#ff0000",true);
+                document.getElementById("error").innerHTML = "tracking cookie could not be set. Enable cookies to participate.";
+                log("tracking cookie could not be set.","consent","#ff0000",true);
                 setState(STATE_ERROR);
                 response = false;
             } else {
                 window.addEventListener("onEmbeddedMessagingReady", () => {
                     console.log("Received the onEmbeddedMessagingReady event…");
-                    // Send data to Salesforce
                     embeddedservice_bootstrap.settings.hideChatButtonOnLoad = true;
                     embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({"cookieId" : cookieId});
-                
                 });
-                
                 initEmbeddedMessaging();
             }
             
         if(SalesforceInteractions){
             SalesforceInteractions.updateConsents({ 
                 purpose: SalesforceInteractions.ConsentPurpose.Tracking, 
-                provider: "ELECTRA", 
+                provider: "PORSCHE", 
                 status: SalesforceInteractions.ConsentStatus.OptIn 
               })
-              
         } else {
             log("SalesforceInteractions Script could not be loaded","consent","#ff0000",true);
             document.getElementById("error").innerHTML = "SalesforceInteractions Script could not be loaded";
@@ -899,7 +826,7 @@ document.addEventListener("DOMContentLoaded", async function() {
             response = false;
         }
         sendMessage("consent-event", JSON.stringify({
-            cid: cookieId,      // Ensure these variables are defined
+            cid: cookieId,
             step: '1.1',
             dc: democohort
         }));
@@ -910,16 +837,14 @@ document.addEventListener("DOMContentLoaded", async function() {
         console.log("no consent clicked");
         setState(STATE_END);
     }
-    //use a pushup transition
+    
     async function sendMessage(mid, payload){
-        console.log("ping poing send msg");
         if(mid === "")return;
         const url = proxy + 'https://electra-interactive.my.salesforce-sites.com/public/services/apexrest/demoping/';
         const data = {
             "mid": mid,
               "payload": payload
         };
-        console.log("[tb-debug] data for event send is: " + JSON.stringify(data));
         fetch(url, {
             method: 'POST',
             headers: {
@@ -927,7 +852,7 @@ document.addEventListener("DOMContentLoaded", async function() {
             },
             body: JSON.stringify(data)
         })
-        .then(response => response.json()) // parses JSON response into native JavaScript objects
+        .then(response => response.json())
         .then(data => log(data,"sendMessage"))
         .catch(error => {
             console.error('Error:', error);
@@ -937,7 +862,6 @@ document.addEventListener("DOMContentLoaded", async function() {
     async function sendKinesisMessage(payload){
         const url = 'https://rg84uqexeg.execute-api.eu-central-1.amazonaws.com/v1/electra_iot_data/record';
         const data = payload;
-        console.log("[tb-debug] data for event send is: " + JSON.stringify(data));
         fetch(url, {
             method: 'PUT',
             headers: {
@@ -945,7 +869,7 @@ document.addEventListener("DOMContentLoaded", async function() {
             },
             body: JSON.stringify(data)
         })
-        .then(response => response.json()) // parses JSON response into native JavaScript objects
+        .then(response => response.json())
         .then(data => log(data,"sendMessage"))
         .catch(error => {
             console.error('Error:', error);
@@ -957,7 +881,6 @@ document.addEventListener("DOMContentLoaded", async function() {
             const thisURL = new URL(window.location.href);
             configuser = thisURL.searchParams.get('u')
             const url = proxy + 'https://electra-interactive.my.salesforce-sites.com/public/services/apexrest/demostatecohort/' + configuser;
-            
             const response = await fetch(url, { method: 'GET' });
             const data = await response.json();
             log(data, "getDemoStateNew");
@@ -998,7 +921,6 @@ document.addEventListener("DOMContentLoaded", async function() {
             default:
                 break;
         }
-        log("callout data \n" + JSON.stringify(data),"sendSurveyResult","#dd9923");
         fetch(url, {
             method: 'POST',
             headers: {
@@ -1006,7 +928,7 @@ document.addEventListener("DOMContentLoaded", async function() {
             },
             body: JSON.stringify(data)
         })
-        .then(response => response.json()) // parses JSON response into native JavaScript objects
+        .then(response => response.json())
         .then(data => log("response received" + data,"sendSurveyResult","#dd9923"))
         .catch(error => {console.error('Error:', error);
         log(error.message,"sendSurveyResult","#ff0000",true);
@@ -1019,7 +941,6 @@ document.addEventListener("DOMContentLoaded", async function() {
             const data = {
                 "cid": cid
             };
-            
             const response = await fetch(url, {
                 method: 'POST',
                 headers: {
@@ -1027,10 +948,7 @@ document.addEventListener("DOMContentLoaded", async function() {
                 },
                 body: JSON.stringify(data)
             });
-    
             const responseData = await response.json();
-            log("response status = " + response.status,"getCustomerAffinity","#53c582");
-            log("response ok = " + response.ok,"getCustomerAffinity","#53c582");
             if(!response.ok) return null;
             return responseData;
         } catch (error) {
@@ -1046,7 +964,6 @@ document.addEventListener("DOMContentLoaded", async function() {
             const data = {
                 "cid": cid
             };
-            
             const response = await fetch(url, {
                 method: 'POST',
                 headers: {
@@ -1054,10 +971,7 @@ document.addEventListener("DOMContentLoaded", async function() {
                 },
                 body: JSON.stringify(data)
             });
-    
             const responseData = await response.json();
-            log("response status = " + response.status,"getCustomerConfig","#53c582");
-            log("response ok = " + response.ok,"getCustomerConfig","#53c582");
             if(!response.ok) return null;
             return responseData;
         } catch (error) {
@@ -1087,11 +1001,11 @@ document.addEventListener("DOMContentLoaded", async function() {
         SalesforceInteractions.sendEvent({
             user: {
             attributes: {
-                email: mail, // Ensure emailAddress is defined somewhere in your code
+                email: mail,
                 firstName: first_name,
                 lastName: last_name,
-                addressLine1: config_image,//ssot__Individual__dlm_config_image__c
-                addressLine2: config_name,//ssot__Individual__dlm_config_name__c
+                addressLine1: config_image,
+                addressLine2: config_name,
                 addressLine3: democohort,
                 addressLine4: optIn,
                 eventType: 'identity',
@@ -1109,8 +1023,7 @@ document.addEventListener("DOMContentLoaded", async function() {
     const touchIndicatorShade = document.getElementById('touch-indicator-shade');
     let rectShade = shadeSelection.getBoundingClientRect();
     let rect = colorWheel.getBoundingClientRect();
-    let hostrect = document.body.getBoundingClientRect();
-
+    
     const tisOffsetX = 30;
     const tisOffsetY = 35;
     let lastTouchIndicatorShadeX = shadeSelection.width - 1;
@@ -1119,17 +1032,15 @@ document.addEventListener("DOMContentLoaded", async function() {
     let ctxWheel = colorWheel.getContext('2d', { willReadFrequently: true });
     let ctxShade = shadeSelection.getContext('2d', { willReadFrequently: true });
     
-    let selectedColor = '#ff0000';
+    let selectedColor = '#d5001c'; // Default to Porsche Red
     
     function drawColorWheel() {
         const radius = colorWheel.width / 2;
         const toRad = Math.PI / 180;
         const step = 1;
-    
         for (let i = 0; i < 360; i += step) {
             const startAngle = (i - 2) * toRad;
             const endAngle = i * toRad;
-    
             ctxWheel.beginPath();
             ctxWheel.moveTo(radius, radius);
             ctxWheel.arc(radius, radius, radius, startAngle, endAngle);
@@ -1142,21 +1053,15 @@ document.addEventListener("DOMContentLoaded", async function() {
     function drawShadeSelection() {
         const radius = shadeSelection.width / 2;
         ctxShade.clearRect(0, 0, shadeSelection.width, shadeSelection.height);
-    
-        // Draw white circle
         ctxShade.beginPath();
         ctxShade.arc(radius, radius, radius, 0, 2 * Math.PI);
         ctxShade.fillStyle = 'white';
         ctxShade.fill();
-        
-        // Draw color gradient
         const gradientColor = ctxShade.createLinearGradient(0, 0, shadeSelection.width, 0);
         gradientColor.addColorStop(0, 'rgba(255,255,255,1)');
         gradientColor.addColorStop(1, selectedColor);
         ctxShade.fillStyle = gradientColor;
         ctxShade.fillRect(0, 0, shadeSelection.width, shadeSelection.height);
-    
-        // Add black gradient for shade
         const gradientBlack = ctxShade.createLinearGradient(0, 0, 0, shadeSelection.height);
         gradientBlack.addColorStop(0, 'rgba(0,0,0,0)');
         gradientBlack.addColorStop(1, 'rgba(0,0,0,1)');
@@ -1173,24 +1078,21 @@ document.addEventListener("DOMContentLoaded", async function() {
     
     function updateTouchIndicatorWheel(x, y) {
         rect = colorWheel.getBoundingClientRect();
-        hostrect = document.body.getBoundingClientRect();
         const radius = colorWheel.width / 2;
         const centerX = rect.left + radius;
         const centerY = rect.top + radius;
         const distance = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
-
         if (distance <= radius) {
-            touchIndicatorWheel.style.left = `${x - 20 - rect.x}px`; // Center the indicator at the touch point
+            touchIndicatorWheel.style.left = `${x - 20 - rect.x}px`;
             touchIndicatorWheel.style.top = `${y - 20 - rect.y}px`;
-            touchIndicatorWheel.style.display = 'block'; // Show the indicator
+            touchIndicatorWheel.style.display = 'block';
         }
     }
     
     function updateTouchIndicatorShade(x, y) {
-        hostrect = document.body.getBoundingClientRect();
-        touchIndicatorShade.style.left = `${x - 10 + tisOffsetX}px`; // Center the indicator at the touch point
+        touchIndicatorShade.style.left = `${x - 10 + tisOffsetX}px`;
         touchIndicatorShade.style.top = `${y - 10 + tisOffsetY}px`;
-        touchIndicatorShade.style.display = 'block'; // Show the indicator
+        touchIndicatorShade.style.display = 'block';
     }
     
     function handleTouchEvent(event) {
@@ -1199,10 +1101,8 @@ document.addEventListener("DOMContentLoaded", async function() {
         event.preventDefault();
         const { touches } = event;
         const { clientX, clientY } = touches[0];
-    
         const x = clientX - rect.left;
         const y = clientY - rect.top;
-    
         if (x >= 0 && x <= colorWheel.width && y >= 0 && y <= colorWheel.height) {
             selectedColor = getColorAtPosition(colorWheel, x, y);
             drawShadeSelection(selectedColor);
@@ -1218,7 +1118,6 @@ document.addEventListener("DOMContentLoaded", async function() {
         event.preventDefault();
         const { touches } = event;
         const { clientX, clientY } = touches[0];
-            
         const xShade = clientX - rectShade.left;
         const yShade = clientY - rectShade.top;
         if (xShade >= 0 && xShade <= shadeSelection.width && yShade >= 0 && yShade <= shadeSelection.height) {
@@ -1231,16 +1130,10 @@ document.addEventListener("DOMContentLoaded", async function() {
         }
     }
     
-    // Keep the indicator visible at the last touch position
-    function handleTouchEnd() {
-        // No need to hide the indicators, they stay at the last touch position
-    }
+    function handleTouchEnd() {}
     
     function isColorLight(r, g, b) {
-        // Calculate the luminance of the color
         const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    
-        // If the luminance is greater than 0.5, the color is light
         return luminance > 0.5;
     }
     
@@ -1252,118 +1145,71 @@ document.addEventListener("DOMContentLoaded", async function() {
         }
     }
 
-    // Separate event listeners for color wheel and shade selection
     colorWheel.addEventListener('touchmove', handleTouchEvent);
     shadeSelection.addEventListener('touchmove', handleShadeTouchEvent);
-    
-    // Also add touchstart events to ensure it works from the first touch
     colorWheel.addEventListener('touchstart', handleTouchEvent);
     shadeSelection.addEventListener('touchstart', handleShadeTouchEvent);
-    
-    // Keep the touch indicator visible when touch ends
     colorWheel.addEventListener('touchend', handleTouchEnd);
     shadeSelection.addEventListener('touchend', handleTouchEnd);
     
     drawColorWheel();
     drawShadeSelection();
     
-    /*    COOKIE STUFF      */        
-    function setCookie(cname, cvalue, exdays) {
-        const d = new Date();
-        d.setTime(d.getTime() + (exdays*24*60*60*1000));
-        let expires = "expires="+ d.toUTCString();
-        document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
-    }
-
-    function getCookie(cname) {
-        console.log("checking cookie");
-        let name = cname + "=";
-        let decodedCookie = decodeURIComponent(document.cookie);
-        let ca = decodedCookie.split(';');
-        for(let i = 0; i <ca.length; i++) {
-          let c = ca[i];
-          while (c.charAt(0) == ' ') {
-            c = c.substring(1);
-          }
-          if (c.indexOf(name) == 0) {
-            console.log("cookie found, value: " + cname + " : " + c.substring(name.length, c.length));
-            return c.substring(name.length, c.length);
-          }
-        }
-        return "";
-      }
-
     function log(message, source = "unknown", color="#aaaaaa",error = false){
-      
         if(logging){
           console.log(`%c[${timestamp()}]-%c[${source}] - ${message}`,"color:#999999;font-size:8px",`color: ${color}`);
         }
-
         if(error){
             sendMessage(source, message);
         }
       }
 
     function timestamp(){
-        // Get the current date and time
         const now = new Date();
-        // Extract components
         const hours = String(now.getHours()).padStart(2, '0');
         const minutes = String(now.getMinutes()).padStart(2, '0');
         const seconds = String(now.getSeconds()).padStart(2, '0');
         const milliseconds = String(now.getMilliseconds()).padStart(3, '0');
-        // Construct the custom format
         return `${hours}:${minutes}:${seconds}.${milliseconds}`;
     }
     
     function kinesisTimestamp() {
         const date = new Date();
-      
-        // Format the date components
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const day = String(date.getDate()).padStart(2, '0');
         const hours = String(date.getHours()).padStart(2, '0');
         const minutes = String(date.getMinutes()).padStart(2, '0');
         const seconds = String(date.getSeconds()).padStart(2, '0');
-      
-        // Get timezone offset in hours and minutes
         const offset = date.getTimezoneOffset();
         const absOffset = Math.abs(offset);
         const sign = offset <= 0 ? "+" : "-";
         const offsetHours = String(Math.floor(absOffset / 60)).padStart(2, '0');
         const offsetMinutes = String(absOffset % 60).padStart(2, '0');
-      
-        // Format the final timestamp string
         const formattedTimestamp = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}${sign}${offsetHours}:${offsetMinutes}`;
-      
         return formattedTimestamp;
       }
 
     function removeJsonFormatting(inputString) {
-        // Remove the prepended "```json " and the appended " ```"
         let cleanedString = inputString.replace(/^```json\s*/, '').replace(/\s*```$/, '');
         return cleanedString;
     }
 
-    ///////////>>> form code
     async function createProfile(){
         if(DEV_MODE){
             log("skipped profile creation because DEV MODE", "createProfile()", "#fd93c4");
             return true;
         } else {
-            //send profile update to webSdk endpoint
+            // Updated to use the Display Name for Porsche
+            const vehicleDef = config_definition.find(item => item.vehicle_ai_title === config.vehicle);
             updateProfile(document.getElementById("email").value,
             document.getElementById("firstname").value,
             document.getElementById("lastname").value,
-            //model + '-color-' + color + '-main.jpg';
-            config_definition.find(item => item.vehicle_ai_title === config.vehicle).vehicle_title + '-color-' + config.color + '-main.jpg',
-            config_definition.find(item => item.vehicle_ai_title === config.vehicle).vehicle_title,
+            vehicleDef.vehicle_title + '-color-' + config.color + '-main.jpg',
+            vehicleDef.display_name, // Send "Porsche 911" etc. instead of internal logic key
             document.getElementById("consent").checked ? "true" : "false"
             );
 
-
-            //create profile on CORE
             const url = proxy + 'https://electra-interactive.my.salesforce-sites.com/public/services/apexrest/create-profile/';
             const data = {
                   "firstname": document.getElementById("firstname").value,
@@ -1373,7 +1219,7 @@ document.addEventListener("DOMContentLoaded", async function() {
                   "attachImage": imageToAttach,
                   "attachImageName": imageFileName,
                   "anonymousId": SalesforceInteractions?.getAnonymousId(),
-                  "model":config_definition.find(item => item.vehicle_ai_title === config.vehicle).vehicle_title,
+                  "model": vehicleDef.vehicle_title, // Keep API model requirement if strict
                   "engine":config.engine,
                   "battery":config.battery,
                   "color":config.color,
@@ -1386,7 +1232,6 @@ document.addEventListener("DOMContentLoaded", async function() {
                   "price":calculateTotal(),
                   "dc":democohort
             };
-            log("data\n" + JSON.stringify(data,null,2));
             const response = await fetch(url, {
                 method: 'POST',
                 headers: {
@@ -1403,7 +1248,6 @@ document.addEventListener("DOMContentLoaded", async function() {
             return null;
             }
         }
-        
     }
 
     function setProfileView(){
@@ -1413,38 +1257,26 @@ document.addEventListener("DOMContentLoaded", async function() {
         document.getElementById("state-13-title").innerHTML = document.getElementById("firstname").value + " " + document.getElementById("lastname").value;
         document.getElementById("state-13-text").innerHTML = document.getElementById("email").value;
         document.getElementById("state-13-img").setAttribute("src", `img/${config_definition.find(item => item.vehicle_ai_title === config.vehicle).vehicle_title}-color-${config.color}-main.jpg`);
-        //TODO: remove this hacky way to set the image for stage 3, this should be loaded from the server actually
         document.getElementById("state-17-img").setAttribute("src", `img/${config_definition.find(item => item.vehicle_ai_title === config.vehicle).vehicle_title}-color-${config.color}-main.jpg`);
     }
 
     function loadUserImage(){
         var file = document.getElementById('file-input').files[0];
         let reader = new FileReader();
-        
-        
         if (file) {
             reader.readAsDataURL(file);
             imageFileName = file.name;
         }
-        
         reader.onload =  function(e){
-        	//console.log('DataURL:', e.target.result);
-            
-            // helper Image object
             var image = new Image();
             image.src = e.target.result;
-            //preview.appendChild(image); // preview commented out, I am using the canvas instead
             image.onload = function() {
-                // have to wait till it's loaded
-                var resized = resizeImage(image); // send it to canvas
-                //console.log("compressed image: ", resized)
-                
+                var resized = resizeImage(image);
                 imageToAttach = resized;
-                
                 var newinput = document.createElement("input");
                 newinput.type = 'hidden';
                 newinput.name = 'images[]';
-                newinput.value = resized; // put result from canvas into new hidden input
+                newinput.value = resized;
             }
     	};
         reader.onloadend = function () {
@@ -1456,51 +1288,27 @@ document.addEventListener("DOMContentLoaded", async function() {
     }
 
     function resizeImage(img) {
-        var max_size = 512; // The desired width and height of the square image
-    
+        var max_size = 512;
         var canvas = document.createElement('canvas');
         var ctx = canvas.getContext("2d");
-    
         var width = img.width;
         var height = img.height;
-    
-        // Determine the shorter side and the cropping dimensions
         var shortSide = Math.min(width, height);
-        
-        // Calculate the starting point for cropping to center the image
         var startX = (width > height) ? (width - shortSide) / 2 : 0;
         var startY = (height > width) ? (height - shortSide) / 2 : 0;
-    
-        // Set the canvas size to the desired square size
         canvas.width = max_size;
         canvas.height = max_size;
-        console.log("startX", startX);
-        console.log("startY", startY);
-        console.log("shortSide", shortSide);
-        console.log("max_size", max_size);
-        // Draw the cropped image onto the canvas and resize it to the square dimensions
         ctx.drawImage(img, startX, startY, shortSide, shortSide, 0, 0, max_size, max_size);
-    
         return canvas.toDataURL("image/jpeg",0.5);
     }
     
-    /*
-    //config
-    const config = {
-        vehicle: "sport",
-        engine: "1",
-        battery: "1",
-        color: "bluesilver",
-        interior: "1"
-    }
-    */
     function initStage2StartScreen(affinity){
         const vehicle_definition = config_definition.find(item => item.vehicle_ai_title === affinity.vehicle);
         document.getElementById("state-8-cta").innerHTML = affinity.cta;
         document.getElementById("state-8-img").setAttribute("src", `img/${vehicle_definition.vehicle_title}-color-${affinity.color}-main.jpg`);
-        document.getElementById("state-8-title").innerHTML = `the ELECTRA ${vehicle_definition.vehicle_title}`;
-        document.getElementById("state-8-price").innerHTML = `starting from $${numberWithCommas(vehicle_definition.base_price)}`;
-        //document.getElementById("state-8-reason").innerHTML = affinity.reason;
+        // Use new display name
+        document.getElementById("state-8-title").innerHTML = `${vehicle_definition.display_name}`;
+        document.getElementById("state-8-price").innerHTML = `From $${numberWithCommas(vehicle_definition.base_price)}`;
     }
 
     function initStage3StartScreen(c){
@@ -1512,7 +1320,8 @@ document.addEventListener("DOMContentLoaded", async function() {
         config.color = color;
         const vehicle_definition = config_definition.find(item => item.vehicle_ai_title === name);
         if(vehicle_definition){
-            document.getElementById("vehicle-header").innerHTML = vehicle_definition.vehicle_title;
+            // Updated to use Display Name
+            document.getElementById("vehicle-header").innerHTML = vehicle_definition.display_name;
             document.getElementById("vehicle-subheader").innerHTML = vehicle_definition.tagline;
             Array.from(document.querySelectorAll('[data-purpose="color-img"]')).forEach(item => item.setAttribute("src", `img/${vehicle_definition.vehicle_title}-color-${config.color}-main.jpg`));
             Array.from(document.querySelectorAll('[data-purpose="interior-img"]')).forEach(item => item.setAttribute("src", `img/${vehicle_definition.vehicle_title}-interior-${vehicle_definition.interior_options[0].option_base_name}-main.jpg`));
@@ -1531,13 +1340,11 @@ document.addEventListener("DOMContentLoaded", async function() {
     }
 
     function initVehicleChoice(name, color){
-        //set vehicle selection for other vehicles with the selected color
-
         const vehicleListHtml = config_definition.map(item => {
             if(item.vehicle_ai_title === name)return;
             return `<div class="vehicle-card">
             <img src="img/${item.vehicle_title}-color-${color}-main.jpg" />
-            <div class="vehicle-card-header">the ELECTRA ${item.vehicle_title}</div>
+            <div class="vehicle-card-header">${item.display_name}</div>
             <div class="vehicle-card-price">from $${numberWithCommas(item.base_price)}</div>
             <div class="vehicle-card-stats">
             ${item.stats.map(stat => {return '<div class="vehicle-card-stat">' +
@@ -1551,12 +1358,8 @@ document.addEventListener("DOMContentLoaded", async function() {
         }).join("");
         document.getElementById("vehicle-choice-host").innerHTML = vehicleListHtml;
 
-            
-        
-        //set configure buttons on vehicle cards
         Array.from(document.querySelectorAll(".vehicle-choice-card-button")).forEach(button => {
             button.addEventListener("click",event => {
-                log("name = " + button.dataset.name,"initVehicleChoice","#66ff88" );
                 initConfig(button.dataset.name, button.dataset.color);
                 slideStateLeft(STATE_CONFIGURE_VEHICLE_MAIN);
                 setTimeout(() => {initVehicleChoice(button.dataset.name, button.dataset.color)},300);
@@ -1569,15 +1372,15 @@ document.addEventListener("DOMContentLoaded", async function() {
         setOptionsList(item, vehicle_definition);
         switch (item) {
             case "engine":
-                document.getElementById("optionHeader").innerHTML = "Motor";
+                document.getElementById("optionHeader").innerHTML = "Powertrain";
                 document.getElementById("option-image").setAttribute("src", `img/${vehicle_definition.vehicle_title}-engine-${config.engine}-main.jpg`);
                 break;
             case "battery":
-                document.getElementById("optionHeader").innerHTML = "Battery";
+                document.getElementById("optionHeader").innerHTML = "Performance";
                 document.getElementById("option-image").setAttribute("src", `img/${vehicle_definition.vehicle_title}-battery-${config.battery}-main.jpg`);
                 break;
             case "color":
-                document.getElementById("optionHeader").innerHTML = "Color";
+                document.getElementById("optionHeader").innerHTML = "Paint to Sample";
                 document.getElementById("option-image").setAttribute("src", `img/${vehicle_definition.vehicle_title}-color-${config.color}-main.jpg`);
                 break;
             case "interior":
@@ -1585,7 +1388,7 @@ document.addEventListener("DOMContentLoaded", async function() {
                 document.getElementById("option-image").setAttribute("src", `img/${vehicle_definition.vehicle_title}-interior-${config.interior}-main.jpg`);
                 break;
         default:
-                document.getElementById("optionHeader").innerHTML = "Configuration Category is undefined";
+                document.getElementById("optionHeader").innerHTML = "Category undefined";
                 break;
         }
     }
@@ -1619,7 +1422,7 @@ document.addEventListener("DOMContentLoaded", async function() {
                 <img class="circle-icon" src="img/${vehicle_definition.vehicle_title}-${configItem}-${item.option_base_name}-mini.jpg" />
                 <div class="text-content">
                     <div class="product-name">${item.option_name}</div>
-                    <div class="product-price">Price $${numberWithCommas(item.price)}</div>
+                    <div class="product-price">${item.price > 0 ? "+$" + numberWithCommas(item.price) : "Included"}</div>
                 </div>
             </div>
             <div class="checkmark${item.option_base_name === config_choice ? "" : " hidden"}"></div>
@@ -1670,10 +1473,8 @@ document.addEventListener("DOMContentLoaded", async function() {
         
         document.getElementById("option-image").setAttribute("src", `img/${vehicle_definition.vehicle_title}-${category}-${option}-main.jpg`);
         document.getElementById("vehicle-price").innerHTML = "$" + numberWithCommas(calculateTotal());
-        //set option in config overview page
         document.getElementById(`co-${category}`).innerHTML = optionList.find(item => item.option_base_name === option).option_name;
         document.getElementById(`co-image-${category}`).setAttribute("src", `img/${vehicle_definition.vehicle_title}-${category}-${option}-mini.jpg`);
-        //send Option Event
         trackProductBrowse(option,`${vehicle_definition.vehicle_title}-${category}-${option}-main.jpg`, category);
     }
 
@@ -1691,37 +1492,29 @@ document.addEventListener("DOMContentLoaded", async function() {
         return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
     }
     
-
     function getGeoLocation(){
-        // Check if the Geolocation API is supported
         if ("geolocation" in navigator) {
             navigator.geolocation.getCurrentPosition(successCallback, errorCallback);
         } else {
             alert("Geolocation is not supported by your browser.");
         }
-
         function successCallback(position) {
             const latitude = position.coords.latitude;
             const longitude = position.coords.longitude;
             lat = latitude;
             lon = longitude;
             geosource = "gps"
-            // Call function to get city and country
             getCityAndCountry(latitude, longitude);
         }
-
         function errorCallback(error) {
-            console.error("Error Code = " + error.code + " - " + error.message);
             log("Unable to retrieve your location.","getGeoLocation","#ff0000",true);
             alert("Unable to retrieve your location.");
         }
-
     }
 
     function getCityAndCountry(latitude, longitude) {
-        const apiKey = 'a8d56d0133914288a551ce60faee4597'; // Replace with your OpenCage API key
+        const apiKey = 'a8d56d0133914288a551ce60faee4597';
         const apiUrl = `https://api.opencagedata.com/geocode/v1/json?q=${latitude}+${longitude}&key=${apiKey}&pretty=1`;
-    
         fetch(apiUrl)
             .then(response => response.json())
             .then(data => {
@@ -1731,47 +1524,32 @@ document.addEventListener("DOMContentLoaded", async function() {
                     country = location.country;
                     document.getElementById("city").value = city;
                     document.getElementById("country").value = country;
-                    console.log("City:", city);
-                    console.log("Country:", country);
-                    
-                    // Here, you can do something with the city and country data
                 } else {
                     alert("Unable to retrieve your location details.");
                 }
             })
             .catch(error => {
-                console.error("Error fetching location data:", error);
                 log(error.message,"getCityAndCountry","#ff0000",true);
             });
     }
 
     function getIpGeoLocation(){
-
-        // Function to get geolocation from IP
-        fetch('https://ipinfo.io/json?token=6f42f132a8a574') // Replace YOUR_TOKEN with your ipinfo.io token
+        fetch('https://ipinfo.io/json?token=6f42f132a8a574')
             .then(response => response.json())
             .then(data => {
-                // ipinfo.io returns a location string in the format "lat,lon"
                 const loc = data.loc.split(',');
                 const latitude = parseFloat(loc[0]);
                 const longitude = parseFloat(loc[1]);
-                console.log("Geo based on IP: ");
-                console.log("Latitude:", latitude);
-                console.log("Longitude:", longitude);
                 lat = latitude;
                 lon = longitude;
                 geosource = "ip";
-                // Here, you can do something with the latitude and longitude
             })
             .catch(error => {
-                console.error('Error fetching IP location data:', error);
                 log(error.message,"getIpGeoLocation","#ff0000",true);
             });
-
     }
 
     function saveCookieCore(){
-        //findClosestColor(userColor);
         const url = proxy + 'https://electra-interactive.my.salesforce-sites.com/public/services/apexrest/csave/';
         const data = {
             "cid": cookieId,
@@ -1779,7 +1557,6 @@ document.addEventListener("DOMContentLoaded", async function() {
             "color_choice" : userColor, 
             "electra_color" : findClosestColor(userColor).name
         };
-        console.log("[tb-debug] data for event send is: " + JSON.stringify(data));
         fetch(url, {
             method: 'POST',
             headers: {
@@ -1787,7 +1564,7 @@ document.addEventListener("DOMContentLoaded", async function() {
             },
             body: JSON.stringify(data)
         })
-        .then(response => response.json()) // parses JSON response into native JavaScript objects
+        .then(response => response.json())
         .then(data => console.log("csave Response = " + data))
         .catch(error => {
             console.error('Error:', error)
@@ -1796,40 +1573,39 @@ document.addEventListener("DOMContentLoaded", async function() {
     }
     
 //MOTION TRACKING
-// Kalman filter variables
 let motionstate = {
     position: { x: 0, y: 0, z: 0 },
     velocity: { x: 0, y: 0, z: 0 }
 };
 
-let P = { // Covariance matrix
+let P = { 
     position: { x: 1, y: 1, z: 1 },
     velocity: { x: 1, y: 1, z: 1 }
 };
 
-const R = { // Measurement noise covariance
+const R = { 
     position: { x: 0.01, y: 0.01, z: 0.01 },
     velocity: { x: 0.01, y: 0.01, z: 0.01 }
 };
 
-const Q = { // Process noise covariance
+const Q = { 
     position: { x: 0.1, y: 0.1, z: 0.1 },
     velocity: { x: 0.1, y: 0.1, z: 0.1 }
 };
 
-let lastTimestamp = null; // Initialize lastTimestamp
+let lastTimestamp = null; 
 
 let currentSpeed = 0;
 let maxSpeed = 0;
 let totalDistance = 0;
 
 const gravity = { x: 0, y: 0, z: 0 };
-const alpha = 0.8; // Low-pass filter constant
+const alpha = 0.8; 
 
 let motionTrackingOn = false;
 
 function startTracking() {
-    console.log("start tracking"); // Ensure 'log' function is defined or use 'console.log'
+    console.log("start tracking");
     cookieId = SalesforceInteractions?.getAnonymousId();
     if (typeof DeviceMotionEvent.requestPermission === 'function') {
         DeviceMotionEvent.requestPermission()
@@ -1856,7 +1632,6 @@ function startTracking() {
         iot_interval_id = setInterval(() => {
             if (motionTrackingOn) {
                 eventCounter = eventCounter - 1;
-                console.log("ping poing");
                 
                 if(mileageThreshold < Math.round(totalDistance)){
                     stopTracking();
@@ -1868,7 +1643,7 @@ function startTracking() {
                 }
                 
                 sendMessage("vehicle-event", JSON.stringify({
-                    cid: cookieId,      // Ensure these variables are defined
+                    cid: cookieId,
                     cspeed: Math.round(currentSpeed),
                     mspeed: Math.round(maxSpeed),
                     mileage: Math.round(totalDistance),
@@ -1892,30 +1667,20 @@ function startTracking() {
 
 function stopTracking() {
     log("stop tracking");
-
-    // Remove the event listener
     window.removeEventListener('devicemotion', handleMotionEvent);
-    
-    // Clear interval if it's still running
     if (iot_interval_id) {
         clearInterval(iot_interval_id);
-        iot_interval_id = null; // Reset interval id
+        iot_interval_id = null;
     }
-
-    // Set tracking flag to false
     motionTrackingOn = false;
-
-    // Reset Kalman filter variables and motion states
     motionstate = {
         position: { x: 0, y: 0, z: 0 },
         velocity: { x: 0, y: 0, z: 0 }
     };
-    P = { // Reset Covariance matrix
+    P = { 
         position: { x: 1, y: 1, z: 1 },
         velocity: { x: 1, y: 1, z: 1 }
     };
-
-    // Reset other variables to ensure no lingering data
     currentSpeed = 0;
     lastTimestamp = null;
 
@@ -1926,42 +1691,34 @@ function handleMotionEvent(event) {
     const currentTime = event.timeStamp;
 
     if (lastTimestamp !== null) {
-        const deltaTime = (currentTime - lastTimestamp) / 1000; // Convert milliseconds to seconds
-
-        // Low-pass filter to isolate gravity
+        const deltaTime = (currentTime - lastTimestamp) / 1000; 
         gravity.x = alpha * gravity.x + (1 - alpha) * acceleration.x;
         gravity.y = alpha * gravity.y + (1 - alpha) * acceleration.y;
         gravity.z = alpha * gravity.z + (1 - alpha) * acceleration.z;
-
-        // Remove gravity from the acceleration
         const linearAcceleration = {
             x: acceleration.x - gravity.x,
             y: acceleration.y - gravity.y,
             z: acceleration.z - gravity.z
         };
-
-        // Prediction step
         motionstate.velocity.x += linearAcceleration.x * deltaTime;
         motionstate.velocity.y += linearAcceleration.y * deltaTime;
         motionstate.velocity.z += linearAcceleration.z * deltaTime;
 
-        // Calculate distance moved during this time step
         const distanceMovedInStep = Math.sqrt(
             (motionstate.velocity.x * deltaTime) ** 2 +
             (motionstate.velocity.y * deltaTime) ** 2 +
             (motionstate.velocity.z * deltaTime) ** 2
         ) * 10;
 
-        // Check if device is idle (no significant motion)
         const accelMagnitude = Math.sqrt(
             linearAcceleration.x ** 2 +
             linearAcceleration.y ** 2 +
             linearAcceleration.z ** 2
         );
-        if (accelMagnitude < 0.1) { // Threshold to reset velocity when idle
+        if (accelMagnitude < 0.1) {
             motionstate.velocity = { x: 0, y: 0, z: 0 };
         } else {
-            totalDistance += distanceMovedInStep; // Accumulate total distance moved
+            totalDistance += distanceMovedInStep;
         }
 
         P.position.x += Q.position.x;
@@ -1972,8 +1729,7 @@ function handleMotionEvent(event) {
         P.velocity.y += Q.velocity.y;
         P.velocity.z += Q.velocity.z;
 
-        // Update step
-        const K = { // Kalman gain
+        const K = { 
             position: {
                 x: P.position.x / (P.position.x + R.position.x),
                 y: P.position.y / (P.position.y + R.position.y),
@@ -2001,27 +1757,19 @@ function handleMotionEvent(event) {
         P.velocity.x *= (1 - K.velocity.x);
         P.velocity.y *= (1 - K.velocity.y);
         P.velocity.z *= (1 - K.velocity.z);
-
-        // Calculate current speed
         currentSpeed = Math.sqrt(motionstate.velocity.x ** 2 + motionstate.velocity.y ** 2 + motionstate.velocity.z ** 2) * 3.6;
 
-        // Set speed to 0 if it is below 0.05 m/s
         if (currentSpeed < 0.05) {
             currentSpeed = 0;
         }
-
-        // Update maximum speed
         if (currentSpeed > maxSpeed) {
             maxSpeed = currentSpeed;
         }
-
-        // Update the UI
         document.getElementById('metric-cspeed').textContent = currentSpeed.toFixed(2);
         document.getElementById('metric-mspeed').textContent = maxSpeed.toFixed(2);
         document.getElementById('metric-odometer').textContent = totalDistance.toFixed(2);
     }
-
-    lastTimestamp = currentTime; // Update lastTimestamp at the end
+    lastTimestamp = currentTime;
 }
 
 function trackProductBrowse(product,productId,category) {
@@ -2040,17 +1788,14 @@ function trackProductBrowse(product,productId,category) {
                 }
             }
         })
-          
     } else {
         log("SalesforceInteractions Script could not be loaded","consent","#ff0000",true);
-        document.getElementById("error").innerHTML = "SalesforceInteractions Script could not be loaded while trying to send product interaction";
+        document.getElementById("error").innerHTML = "SalesforceInteractions Script could not be loaded";
             setState(STATE_ERROR);
         response = false;
     }    
 }
 
-//code to get to electra colors from customer color selection
-// Predefined colors
 const colors = [
     { name: "white", hex: "#f0f0f0" },
     { name: "blue", hex: "#0a264e" },
@@ -2060,7 +1805,6 @@ const colors = [
     { name: "bluesilver", hex: "#a3b7cf" },
   ];
   
-  // Function to convert hex color to RGB
   function hexToRgb(hex) {
     const bigint = parseInt(hex.slice(1), 16);
     const r = (bigint >> 16) & 255;
@@ -2069,7 +1813,6 @@ const colors = [
     return { r, g, b };
   }
   
-  // Function to calculate the Euclidean distance between two RGB colors
   function colorDistance(c1, c2) {
     return Math.sqrt(
       Math.pow(c1.r - c2.r, 2) +
@@ -2078,12 +1821,10 @@ const colors = [
     );
   }
   
-  // Function to find the closest color
   function findClosestColor(userColorHex) {
     const userColorRgb = hexToRgb(userColorHex);
     let closestColor = null;
     let minDistance = Infinity;
-  
     colors.forEach((color) => {
       const currentColorRgb = hexToRgb(color.hex);
       const distance = colorDistance(userColorRgb, currentColorRgb);
@@ -2092,14 +1833,12 @@ const colors = [
         closestColor = color;
       }
     });
-  
     return closestColor;
   }
 
   function initEmbeddedMessaging() {
     try {
-        embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
-
+        embeddedservice_bootstrap.settings.language = 'en_US'; 
         embeddedservice_bootstrap.init(
             '00DWz000001ujQ5',
             'electra_website',
@@ -2112,9 +1851,4 @@ const colors = [
         console.error('Error loading Embedded Messaging: ', err);
     }
     };
-
 });
-
-
-
-
